@@ -92,10 +92,10 @@ export const portfolioProjects: PortfolioProject[] = [
     id: "work-card-twende",
     title: "Two-sided business card",
     slug: "twende-trips-business-card",
-    description: "A business card design for Twende Trips. Personal contact details are hidden.",
+    description: "A two-sided business card design for Twende Trips.",
     category: "printing",
     serviceSlug: "business-cards",
-    image: work("business-card-twende"),
+    image: work("business-card-twende-full"),
     featured: false,
   },
   {

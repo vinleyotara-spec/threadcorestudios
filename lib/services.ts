@@ -128,7 +128,7 @@ export const services: Service[] = [
     description:
       "Professional business cards that make a strong first impression, in the stock and finish that suit your brand.",
     category: "printing",
-    image: "/images/work/business-card-twende.jpg",
+    image: "/images/work/business-card-twende-full.jpg",
     status: "active",
     featured: true,
     display_order: 1,
