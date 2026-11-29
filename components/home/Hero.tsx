@@ -5,11 +5,11 @@ import { Container } from "@/components/shared/Container";
 import { hero } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Hero imagery: photos of real work. The first tile is cropped tall (1:2), the others square. */
+/** Hero imagery: photos of real embroidery jobs. The first tile spans the full width. */
 const tiles = [
-  { src: "/images/work/hero-printing.jpg", label: "Printing", className: "row-span-2" },
-  { src: "/images/work/hero-branding.jpg", label: "Branding", className: "" },
-  { src: "/images/work/hero-embroidery.jpg", label: "Embroidery", className: "" },
+  { src: "/images/work/elephant-hoodie-green.jpg", label: "Embroidered hoodies", className: "col-span-2" },
+  { src: "/images/work/cap-embroidery-production.jpg", label: "Caps", className: "" },
+  { src: "/images/work/towel-logo-embroidery.jpg", label: "Towels", className: "" },
 ];
 
 export function Hero() {
@@ -36,31 +36,30 @@ export function Hero() {
             {hero.text}
           </p>
 
-          <div className="enter enter-3 mt-9">
+          <div className="enter enter-3 mt-9 flex flex-wrap gap-3">
             <ButtonLink href="#get-started" size="lg">
               Get started
               <ArrowRight aria-hidden="true" className="size-4" />
             </ButtonLink>
+            <ButtonLink href="/services#embroidery" size="lg" variant="outline">
+              See our embroidery
+            </ButtonLink>
           </div>
         </div>
 
-        <div className="enter enter-2 grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+        <div className="enter enter-2 grid grid-cols-2 gap-3 sm:gap-4">
           {tiles.map((tile, i) => (
             <div
               key={tile.src}
-              // The tall tile stretches across both rows; the others set the row height.
-              className={cn(
-                "relative overflow-hidden rounded-brand bg-sunken",
-                tile.className || "aspect-square",
-              )}
+              className={cn("relative aspect-[4/3] overflow-hidden rounded-brand bg-sunken", tile.className)}
             >
               <Image
                 src={tile.src}
                 alt=""
                 fill
-                priority={i === 0}
+                preload={i === 0}
                 quality={90}
-                sizes="(min-width: 1024px) 28vw, 45vw"
+                sizes={i === 0 ? "(min-width: 1024px) 45vw, 100vw" : "(min-width: 1024px) 23vw, 50vw"}
                 className="object-cover"
               />
               <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink">

@@ -55,7 +55,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Printing, Embroidery & Branding`,
+    default: `${siteConfig.name} | Embroidery, Printing & Branding`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -65,12 +65,12 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     url: "/",
-    title: `${siteConfig.name} | Printing, Embroidery & Branding`,
+    title: `${siteConfig.name} | Embroidery, Printing & Branding`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Printing, Embroidery & Branding`,
+    title: `${siteConfig.name} | Embroidery, Printing & Branding`,
     description: siteConfig.description,
   },
   alternates: { canonical: "/" },

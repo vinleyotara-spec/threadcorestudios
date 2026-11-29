@@ -16,7 +16,7 @@ export const siteConfig = {
   name: "Threadcore Studios",
   tagline: "We Print Your Identity",
   description:
-    "Creative printing, branding, embroidery and uniform solutions that help individuals and businesses make their mark.",
+    "Creative embroidery, printing, branding and uniform solutions that help individuals and businesses make their mark.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://threadcorestudios.com",
   locale: "en",
 
@@ -70,9 +70,9 @@ export const siteConfig = {
       href: "/services",
       allLabel: "All products & services",
       children: [
+        { label: "Embroidery", href: "/services#embroidery" },
         { label: "Printing", href: "/services#printing" },
         { label: "Branding", href: "/services#apparel-branding" },
-        { label: "Embroidery", href: "/services#embroidery" },
         { label: "Uniforms", href: "/services#apparel-manufacturing" },
         { label: "Promotional Products", href: "/services#promotional-products" },
         { label: "Corporate Gifts", href: "/services#corporate-gifts" },

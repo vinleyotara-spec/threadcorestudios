@@ -18,7 +18,7 @@ export default function CustomersPage() {
       <PageHeader
         eyebrow="Customers"
         title="Businesses we've *worked with*"
-        description="From local firms to well-known brands, these are some of the customers we have made printing, branding, embroidery and uniforms for."
+        description="From local firms to well-known brands, these are some of the customers we have made embroidery, printing, branding and uniforms for."
       />
       {clients.length > 0 && (
         <section aria-label="Customer logos" className="bg-ink py-14 sm:py-20">

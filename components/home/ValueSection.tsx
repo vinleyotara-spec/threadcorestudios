@@ -13,7 +13,7 @@ export function ValueSection() {
           <SectionHeading
             eyebrow="Why Threadcore"
             title="The value of our *solutions*"
-            description="Threadcore Studios brings printing, branding, embroidery and made-to-order uniforms together in one studio, so your brand looks the same on a business card, a cap and a team uniform."
+            description="Threadcore Studios brings embroidery, printing, branding and made-to-order uniforms together in one studio, so your brand looks the same on a business card, a cap and a team uniform."
             headingId="value-heading"
           />
           <ButtonLink href="#get-started" size="lg" className="mt-8">

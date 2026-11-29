@@ -24,6 +24,17 @@ const work = (name: string) => `/images/work/${name}.jpg`;
 
 export const serviceCategories: ServiceCategory[] = [
   {
+    id: "embroidery",
+    name: "Embroidery",
+    slug: "embroidery",
+    description:
+      "Stitched logos and names on caps, polo shirts, uniforms and jackets.",
+    image: work("embroidered-trucker-cap"),
+    status: "active",
+    featured: true,
+    display_order: 1,
+  },
+  {
     id: "printing",
     name: "Printing",
     slug: "printing",
@@ -32,18 +43,7 @@ export const serviceCategories: ServiceCategory[] = [
     image: "/images/work/flyer-twende-events.jpg",
     status: "active",
     featured: true,
-    display_order: 1,
-  },
-  {
-    id: "embroidery",
-    name: "Embroidery",
-    slug: "embroidery",
-    description:
-      "Stitched logos and names on caps, polo shirts, uniforms and jackets.",
-    image: work("cap-embroidery-production"),
-    status: "active",
-    featured: true,
-    display_order: 3,
+    display_order: 2,
   },
   {
     id: "apparel-branding",
@@ -54,7 +54,7 @@ export const serviceCategories: ServiceCategory[] = [
     image: work("africa-print-hoodies"),
     status: "active",
     featured: true,
-    display_order: 2,
+    display_order: 3,
   },
   {
     id: "apparel-manufacturing",

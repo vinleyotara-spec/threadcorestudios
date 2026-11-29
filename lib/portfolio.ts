@@ -15,9 +15,9 @@ const work = (name: string) => `/images/work/${name}.jpg`;
 
 export const portfolioCategories: PortfolioCategory[] = [
   { id: "all", label: "All" },
+  { id: "embroidery", label: "Embroidery" },
   { id: "printing", label: "Printing" },
   { id: "apparel-branding", label: "Branding" },
-  { id: "embroidery", label: "Embroidery" },
   { id: "corporate", label: "Corporate Wear" },
   { id: "healthcare", label: "Scrubs & Healthcare" },
   { id: "workwear", label: "Workwear" },

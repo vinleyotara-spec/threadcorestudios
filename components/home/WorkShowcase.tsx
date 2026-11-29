@@ -6,10 +6,16 @@ import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getPortfolioProjects } from "@/lib/portfolio";
 
-/** Photos of real work on the homepage (featured projects first). Each links to a quote for something similar. */
+/** Photos of real work on the homepage (embroidery first, then featured projects). Each links to a quote for something similar. */
 export async function WorkShowcase() {
   const all = await getPortfolioProjects();
-  const picks = [...all].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 8);
+  const isEmbroidery = (category: string) => Number(category === "embroidery");
+  const picks = [...all]
+    .sort(
+      (a, b) =>
+        isEmbroidery(b.category) - isEmbroidery(a.category) || Number(b.featured) - Number(a.featured),
+    )
+    .slice(0, 8);
   if (picks.length === 0) return null;
   return (
     <section aria-labelledby="work-heading" className="bg-sunken py-20 sm:py-28">

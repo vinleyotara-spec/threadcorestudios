@@ -9,18 +9,18 @@
 import { siteConfig } from "@/lib/config";
 
 export const hero = {
-  eyebrow: "Printing · Branding · Embroidery · Uniforms",
-  headline: ["Bring Your", "Ideas", "to Life."],
+  eyebrow: "Embroidery · Printing · Branding · Uniforms",
+  headline: ["We", "Stitch", "Your Ideas to Life."],
   /** The word in `headline` to highlight in the accent colour. */
-  highlight: "Ideas",
-  text: "Creative printing, branding, embroidery and uniform solutions that help individuals and businesses make their mark.",
+  highlight: "Stitch",
+  text: "Custom embroidery for caps, hoodies, uniforms and towels, with printing and branding from the same studio.",
 };
 
 /** "The Value of Our Solutions" feature list on the homepage. Edit to match how the studio really works. */
 export const valuePoints = [
   {
     title: "One studio for everything",
-    text: "Printing, branding (from branded apparel to roll-up banners and billboards), embroidery and uniforms under one roof, so you deal with one team and get one consistent look.",
+    text: "Embroidery, printing, branding (from branded apparel to roll-up banners and billboards) and uniforms under one roof, so you deal with one team and get one consistent look.",
   },
   {
     title: "Made to your specification",
@@ -52,7 +52,7 @@ export const valuePoints = [
 export const solutions = [
   {
     title: "Quick Quote",
-    text: "Printing, branding and embroidery for individuals and businesses. Tell us what you need and we will send a quotation.",
+    text: "Embroidery, printing and branding for individuals and businesses. Tell us what you need and we will send a quotation.",
     href: "/quote",
     image: "/images/work/corporate-notebooks-pens.jpg",
   },
@@ -95,13 +95,13 @@ export const howItWorks = [
 
 export const about = {
   intro:
-    "Threadcore Studios is a creative printing, branding, embroidery and uniforms studio. We help individuals and businesses turn ideas into printed and stitched products they are proud to put their name on.",
+    "Threadcore Studios is a creative embroidery, printing, branding and uniforms studio. We help individuals and businesses turn ideas into printed and stitched products they are proud to put their name on.",
   story: [
     `We have been operating since ${siteConfig.established.label}. We started with printing and embroidery and now also make branded and made-to-order uniforms and apparel, and supply marketing branding such as roll-up banners and billboards, promotional products, corporate gifts, packaging, labels and signage.`,
     "Every project starts with a conversation about what you want to achieve. From there we recommend the right materials and methods, and keep you informed until your order is in your hands.",
   ],
   mission:
-    "To make professional-quality printing, branding, embroidery and uniforms accessible to individuals and businesses of every size.",
+    "To make professional-quality embroidery, printing, branding and uniforms accessible to individuals and businesses of every size.",
   vision:
     "To be the creative studio people think of first when they want to make their mark.",
   values: [

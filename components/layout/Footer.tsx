@@ -142,7 +142,7 @@ export async function Footer() {
           <p>
             &copy; {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Operating since {siteConfig.established.label} · Printing · Branding · Embroidery · Uniforms</p>
+          <p>Operating since {siteConfig.established.label} · Embroidery · Printing · Branding · Uniforms</p>
         </Container>
       </div>
     </footer>
