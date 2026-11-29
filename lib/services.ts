@@ -29,7 +29,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "printing",
     description:
       "Business cards, flyers, posters, brochures and stickers, printed to represent your brand well.",
-    image: img("category-printing"),
+    image: "/images/work/flyer-twende-events.jpg",
     status: "active",
     featured: true,
     display_order: 1,
@@ -128,7 +128,7 @@ export const services: Service[] = [
     description:
       "Professional business cards that make a strong first impression, in the stock and finish that suit your brand.",
     category: "printing",
-    image: img("business-cards"),
+    image: "/images/work/business-card-twende.jpg",
     status: "active",
     featured: true,
     display_order: 1,
@@ -140,7 +140,7 @@ export const services: Service[] = [
     description:
       "Flyers for promotions, events and announcements, printed in the size and quantity you need.",
     category: "printing",
-    image: img("flyers"),
+    image: "/images/work/flyer-summer-laundry.jpg",
     status: "active",
     featured: false,
     display_order: 2,
