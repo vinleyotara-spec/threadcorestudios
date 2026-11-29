@@ -65,7 +65,7 @@ app/
   api/quote/route.ts        Quote submission (validation, upload, save, notify)
   api/contact/route.ts      Contact form submission
   layout.tsx, globals.css   Shell, fonts, colour tokens
-  sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg, not-found.tsx, error.tsx, loading.tsx
+  sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg, not-found.tsx, error.tsx
 components/
   layout/    Navbar (with Industries dropdown), Footer
   home/      Hero, ValueSection, SolutionsSection, ClientLogos (billboard), Testimonials, GetStarted, YouMightAlsoLike, HowItWorks, FAQ

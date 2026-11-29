@@ -40,6 +40,7 @@ export function SolutionsSection() {
                     className="mt-5 inline-flex items-center gap-2 font-medium text-ink after:absolute after:inset-0 after:content-[''] hover:text-accent"
                   >
                     Learn more
+                    <span className="sr-only"> about {s.title}</span>
                     <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>

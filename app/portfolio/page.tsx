@@ -24,6 +24,7 @@ export default async function PortfolioPage() {
       />
       <section className="py-10 sm:py-14">
         <Container>
+          <h2 className="sr-only">Projects</h2>
           <PortfolioGallery projects={projects} categories={categories} />
           <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted">
             Every order is made to your own specification. Logos shown on products, and brand names such as Stanley,
