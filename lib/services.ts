@@ -329,7 +329,10 @@ export const services: Service[] = [
     description:
       "Made-to-order uniforms for offices, hotels, restaurants and other businesses, in your colours and with your branding.",
     category: "apparel-manufacturing",
-    image: img("corporate-uniforms"),
+    image: "/images/mockups/corporate-shirt-royal-blue.jpg",
+    imageIsIllustration: true,
+    imageLabel: "Corporate shirt",
+    imageNote: "Design mockup",
     status: "active",
     featured: false,
     display_order: 1,

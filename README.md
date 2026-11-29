@@ -169,6 +169,11 @@ Some images are **illustrations** (AI-generated pictures in `public/images/illus
 an honest caption. When you have real photos, replace the image path and delete the flag. Never present an illustration
 as a completed client job.
 
+### Design mockups
+Digital designs live in `public/images/mockups/`. Mark them `isIllustration: true` with `imageNote: "Design mockup"`
+(services use `imageIsIllustration: true`) so they are labelled as designs, not photos of finished garments. Show a
+client's logo or crest only with their OK.
+
 ### Page copy
 Edit [lib/content.ts](lib/content.ts). The About page copy is placeholder text with no invented
 history, awards or statistics.

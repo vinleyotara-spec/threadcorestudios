@@ -15,6 +15,7 @@ export function serviceToCard(service: Service): ServiceCardData {
     whatsappHref: whatsappUrl(whatsappMessages.service(service.name)),
     illustration: service.imageIsIllustration,
     imageLabel: service.imageLabel,
+    imageNote: service.imageNote,
   };
 }
 
@@ -31,6 +32,7 @@ export function categoryToCard(category: ServiceCategory): ServiceCardData {
     whatsappHref: whatsappUrl(whatsappMessages.service(category.name)),
     illustration: category.imageIsIllustration,
     imageLabel: category.imageLabel,
+    imageNote: category.imageNote,
   };
 }
 

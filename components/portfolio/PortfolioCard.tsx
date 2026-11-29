@@ -35,7 +35,7 @@ export function PortfolioCard({
             Sample
           </span>
         )}
-        {project.isIllustration && <IllustrationChip label={project.imageLabel} />}
+        {project.isIllustration && <IllustrationChip label={project.imageLabel} note={project.imageNote} />}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

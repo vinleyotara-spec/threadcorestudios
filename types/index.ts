@@ -24,6 +24,8 @@ export interface ServiceCategory {
   imageIsIllustration?: boolean;
   /** What the picture shows, e.g. "Scrubs" or "Embroidery". Shown on the image label. */
   imageLabel?: string;
+  /** Replaces the word "Illustration" on the label, e.g. "Design mockup". */
+  imageNote?: string;
   /** Replaces the default "What to include in your request" list on service pages. */
   requestChecklist?: string[];
   /** Downloadable helpers shown on this category's service pages. */
@@ -43,6 +45,8 @@ export interface Service {
   imageIsIllustration?: boolean;
   /** What the picture shows, e.g. "Scrubs" or "Embroidery". Shown on the image label. */
   imageLabel?: string;
+  /** Replaces the word "Illustration" on the label, e.g. "Design mockup". */
+  imageNote?: string;
   status: AvailabilityStatus;
   featured: boolean;
   display_order: number;
@@ -71,6 +75,8 @@ export interface PortfolioProject {
   isIllustration?: boolean;
   /** What the picture shows, e.g. "Scrubs" or "Embroidery". Shown on the image label. */
   imageLabel?: string;
+  /** Replaces the word "Illustration" on the label, e.g. "Design mockup". */
+  imageNote?: string;
 }
 
 export interface NavItem {

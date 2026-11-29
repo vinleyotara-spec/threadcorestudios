@@ -86,11 +86,12 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
-              {service.imageIsIllustration && <IllustrationChip label={service.imageLabel} />}
+              {service.imageIsIllustration && <IllustrationChip label={service.imageLabel} note={service.imageNote} />}
             </div>
             {service.imageIsIllustration && (
               <p className="mt-3 text-sm text-muted">
-                Illustrative image. Every order is made to your own specification: colours, sizes, fabric and branding.
+                {service.imageNote === "Design mockup" ? "Design mockup." : "Illustrative image."} Every order is made to your own
+                specification: colours, sizes, fabric and branding.
               </p>
             )}
           </div>

@@ -25,7 +25,8 @@ export default async function PortfolioPage() {
         <Container>
           <PortfolioGallery projects={projects} categories={categories} />
           <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted">
-            Every order is made to your own specification. Logos shown on products, and brand names such as Stanley,
+            Items marked &ldquo;Design mockup&rdquo; are proposed designs, not photos of finished
+            garments. Every order is made to your own specification. Logos shown on products, and brand names such as Stanley,
             belong to their owners; Threadcore Studios is not affiliated with product manufacturers.
           </p>
         </Container>
