@@ -8,10 +8,13 @@ import { ButtonLink } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
 import { CTASection } from "@/components/shared/CTASection";
 import { IllustrationChip } from "@/components/shared/IllustrationChip";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { WhatsAppLink } from "@/components/shared/WhatsAppLink";
 import { getCategoryBySlug, getRelatedServices, getServiceBySlug, listServices } from "@/lib/services";
-import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/config";
+import { pageMetadata, serviceDescription } from "@/lib/seo";
+import { serviceSchema } from "@/lib/structured-data";
 import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
@@ -23,9 +26,10 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">): Pr
   const service = await getServiceBySlug(slug);
   if (!service) return {};
   return pageMetadata({
-    title: service.name,
-    description: service.description,
+    title: `${service.name} in ${siteConfig.contact.addressParts.locality}`,
+    description: serviceDescription(service.description),
     path: `/services/${service.slug}`,
+    image: service.image,
   });
 }
 
@@ -50,6 +54,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
   return (
     <>
+      <JsonLd data={serviceSchema(service, category)} />
       <Container className="pb-16 pt-8 sm:pb-24 sm:pt-12">
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-2">
@@ -82,7 +87,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                 src={service.image}
                 alt={service.name}
                 fill
-                priority
+                preload
                 quality={90}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"

@@ -13,7 +13,7 @@ export const hero = {
   headline: ["We", "Stitch", "Your Ideas to Life."],
   /** The word in `headline` to highlight in the accent colour. */
   highlight: "Stitch",
-  text: "Custom embroidery for caps, hoodies, uniforms and towels, with printing and branding from the same studio.",
+  text: "Custom embroidery in Nairobi for caps, hoodies, uniforms and towels, with printing and branding from the same studio.",
 };
 
 /** "The Value of Our Solutions" feature list on the homepage. Edit to match how the studio really works. */

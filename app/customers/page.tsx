@@ -8,7 +8,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Our Customers",
-  description: "The businesses Threadcore Studios has worked with, and what customers say about working with us.",
+  description:
+    "See the businesses that Threadcore Studios, an embroidery, printing and branding studio in Nairobi, has worked with.",
   path: "/customers",
 });
 

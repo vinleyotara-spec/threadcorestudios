@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { Container } from "@/components/shared/Container";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { faqs } from "@/lib/faq";
 
@@ -17,7 +18,7 @@ export function FAQ() {
 
   return (
     <section className="border-t border-line py-20 sm:py-28">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="reveal">
           <SectionHeading

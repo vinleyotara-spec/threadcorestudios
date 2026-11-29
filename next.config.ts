@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
     // 90 is used for work photos; 75 stays the default for everything else.
     qualities: [75, 90],
   },
+  // One address for search engines: the old Vercel address forwards to the real domain.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "threadcorestudios.vercel.app" }],
+        destination: "https://threadcorestudios.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

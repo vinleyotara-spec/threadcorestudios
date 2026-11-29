@@ -10,7 +10,7 @@ import { whatsappMessages } from "@/lib/whatsapp";
 export const metadata = pageMetadata({
   title: "Request a Quote",
   description:
-    "Tell us what you need printed, embroidered or branded and we will come back with a quotation. No account required.",
+    "Request a quote for embroidery, printing, branding or uniforms from Threadcore Studios in Nairobi. Attach your logo or artwork.",
   path: "/quote",
 });
 

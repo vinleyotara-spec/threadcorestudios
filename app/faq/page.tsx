@@ -4,8 +4,9 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "FAQ",
-  description: "Answers to common questions about getting a quote, artwork files, uniforms and team orders at Threadcore Studios.",
+  title: "Embroidery & Printing FAQ",
+  description:
+    "Answers about quotes, artwork files, uniforms and team orders at Threadcore Studios, an embroidery and printing studio in Nairobi.",
   path: "/faq",
 });
 

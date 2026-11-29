@@ -8,10 +8,11 @@ import { getCategories, getServices } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Embroidery, Printing & Uniforms",
   description:
-    "Embroidery, printing, branding (apparel, roll-up banners, billboards), made-to-order uniforms, promotional products, corporate gifts, packaging and signage. Request a quote for business cards, caps, T-shirts, corporate, healthcare, security and sports uniforms and more.",
+    "Embroidery, printing, branding, uniforms, corporate gifts, packaging and signage in Nairobi. Browse our services and request a quote.",
   path: "/services",
+  image: "/images/work/cap-embroidery-production.jpg",
 });
 
 export default async function ServicesPage() {

@@ -18,6 +18,12 @@ export const siteConfig = {
   description:
     "Creative embroidery, printing, branding and uniform solutions that help individuals and businesses make their mark.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://threadcorestudios.com",
+  /** What search engines show for the homepage. Keep the title under 60 characters, the description under 160. */
+  seo: {
+    title: "Embroidery & Printing in Nairobi | Threadcore Studios",
+    description:
+      "Embroidery studio in Nairobi for caps, hoodies, uniforms and towels, plus printing and branding. Visit us on Latema Road or request a quote.",
+  },
   locale: "en",
 
   /** When the business started operating. Shown on the About page and footer. */

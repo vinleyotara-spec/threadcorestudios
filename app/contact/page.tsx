@@ -9,8 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Get in touch with Threadcore Studios by WhatsApp, phone, email or the contact form.",
+  title: "Contact Us in Nairobi",
+  description:
+    "Visit us at Greencourt Plaza, Latema Road, Nairobi, or reach us on WhatsApp or +254 714 282 240. Open Monday to Saturday.",
   path: "/contact",
 });
 

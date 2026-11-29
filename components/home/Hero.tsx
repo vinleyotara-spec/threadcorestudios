@@ -7,9 +7,24 @@ import { cn } from "@/lib/utils";
 
 /** Hero imagery: photos of real embroidery jobs. The first tile spans the full width. */
 const tiles = [
-  { src: "/images/work/elephant-hoodie-green.jpg", label: "Embroidered hoodies", className: "col-span-2" },
-  { src: "/images/work/cap-embroidery-production.jpg", label: "Caps", className: "" },
-  { src: "/images/work/towel-logo-embroidery.jpg", label: "Towels", className: "" },
+  {
+    src: "/images/work/elephant-hoodie-green.jpg",
+    label: "Embroidered hoodies",
+    alt: 'Elephant and "Hakuna Matata" lettering embroidered on a green hoodie',
+    className: "col-span-2",
+  },
+  {
+    src: "/images/work/cap-embroidery-production.jpg",
+    label: "Caps",
+    alt: "Red caps being embroidered on multi-head embroidery machines",
+    className: "",
+  },
+  {
+    src: "/images/work/towel-logo-embroidery.jpg",
+    label: "Towels",
+    alt: "Glam House logo embroidered on a white towel",
+    className: "",
+  },
 ];
 
 export function Hero() {
@@ -55,7 +70,7 @@ export function Hero() {
             >
               <Image
                 src={tile.src}
-                alt=""
+                alt={tile.alt}
                 fill
                 preload={i === 0}
                 quality={90}

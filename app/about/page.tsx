@@ -8,10 +8,11 @@ import { about, manufacturingProcess, workPrinciples } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About Our Nairobi Studio",
   description:
-    "Threadcore Studios is a creative embroidery, printing, branding and uniforms studio helping individuals and businesses make their mark.",
+    "Threadcore Studios is an embroidery, printing, branding and uniforms studio on Latema Road, Nairobi, operating since August 2025.",
   path: "/about",
+  image: "/images/work/cap-embroidery-production.jpg",
 });
 
 export default function AboutPage() {

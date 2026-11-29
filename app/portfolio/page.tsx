@@ -6,10 +6,11 @@ import { getPortfolioCategories, getPortfolioProjects } from "@/lib/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Our Work",
+  title: "Embroidery & Branding Work",
   description:
-    "Browse branded drinkware, embroidery, apparel, notebooks and blankets we have made, and request something similar for your own brand.",
+    "See embroidery, printing, branded drinkware, apparel and gifts by Threadcore Studios in Nairobi, and request something similar.",
   path: "/portfolio",
+  image: "/images/work/elephant-hoodie-green.jpg",
 });
 
 export default async function PortfolioPage() {
