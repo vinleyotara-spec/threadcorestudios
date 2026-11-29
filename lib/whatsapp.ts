@@ -15,6 +15,8 @@ const brand = siteConfig.name;
 export const whatsappMessages = {
   general: () => `Hi ${brand}, I'd like to ask about your services.`,
   quote: () => `Hi ${brand}, I'd like to request a quote.`,
+  reorder: (serviceName: string) =>
+    `Hi ${brand}, I've ordered from you before and I'd like to reorder: ${serviceName}.`,
   service: (serviceName: string) =>
     `Hi ${brand}, I'd like a quote for: ${serviceName}.`,
   project: (projectTitle: string) =>

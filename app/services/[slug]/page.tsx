@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { WhatsAppLink } from "@/components/shared/WhatsAppLink";
 import { getCategoryBySlug, getRelatedServices, getServiceBySlug, listServices } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
-import { whatsappMessages } from "@/lib/whatsapp";
+import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return listServices().map((s) => ({ slug: s.slug }));
@@ -83,15 +83,15 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                 alt={service.name}
                 fill
                 priority
+                quality={90}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
-              {service.imageIsIllustration && <IllustrationChip label={service.imageLabel} note={service.imageNote} />}
+              {service.imageIsIllustration && <IllustrationChip label={service.imageLabel} />}
             </div>
             {service.imageIsIllustration && (
               <p className="mt-3 text-sm text-muted">
-                {service.imageNote === "Design mockup" ? "Design mockup." : "Illustrative image."} Every order is made to your own
-                specification: colours, sizes, fabric and branding.
+                Illustrative image. Every order is made to your own specification: colours, sizes, fabric and branding.
               </p>
             )}
           </div>
@@ -146,6 +146,17 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
               </ButtonLink>
               <WhatsAppLink message={whatsappMessages.service(service.name)} size="lg" />
             </div>
+            <p className="mt-4 text-sm text-muted">
+              Have artwork ready? Attach it on the quote form. Ordered this before?{" "}
+              <a
+                href={whatsappUrl(whatsappMessages.reorder(service.name))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline underline-offset-4 hover:text-accent"
+              >
+                Reorder on WhatsApp
+              </a>
+            </p>
           </div>
         </div>
       </Container>

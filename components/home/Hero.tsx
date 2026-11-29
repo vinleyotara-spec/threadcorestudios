@@ -59,6 +59,7 @@ export function Hero() {
                 alt=""
                 fill
                 priority={i === 0}
+                quality={90}
                 sizes="(min-width: 1024px) 28vw, 45vw"
                 className="object-cover"
               />

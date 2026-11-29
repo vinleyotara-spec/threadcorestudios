@@ -9,14 +9,9 @@ import type { PortfolioCategory, PortfolioProject } from "@/types";
  *
  * Use each photo once. To add a filter tab, add an entry to `portfolioCategories`
  * and use its id as the `category` of your projects. Empty tabs are hidden.
- *
- * Digital design mockups (not photos of finished garments) go in
- * /public/images/mockups/ with `isIllustration: true` and
- * `imageNote: "Design mockup"`, so they are labelled as designs.
  */
 
 const work = (name: string) => `/images/work/${name}.jpg`;
-const mockup = (name: string) => `/images/mockups/${name}.jpg`;
 
 export const portfolioCategories: PortfolioCategory[] = [
   { id: "all", label: "All" },
@@ -84,30 +79,24 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: true,
   },
   {
-    id: "mockup-corporate-royal",
+    id: "work-corporate-royal",
     title: "Corporate shirt with royal blue trim",
     slug: "corporate-shirt-royal-blue-trim",
     description: "A white long-sleeve shirt with a royal blue collar, placket and cuffs, and a chest logo.",
     category: "corporate",
     serviceSlug: "corporate-uniforms",
-    image: mockup("corporate-shirt-royal-blue"),
-    featured: false,
-    isIllustration: true,
-    imageLabel: "Corporate shirt",
-    imageNote: "Design mockup",
+    image: work("corporate-shirt-royal-blue"),
+    featured: true,
   },
   {
-    id: "mockup-corporate-crests",
+    id: "work-corporate-crests",
     title: "Corporate shirt with two chest crests",
     slug: "corporate-shirt-two-chest-crests",
     description: "A white corporate shirt with blue trim, carrying a crest on each side of the chest.",
     category: "corporate",
     serviceSlug: "corporate-uniforms",
-    image: mockup("corporate-shirt-two-crests"),
+    image: work("corporate-shirt-two-crests"),
     featured: false,
-    isIllustration: true,
-    imageLabel: "Corporate shirt",
-    imageNote: "Design mockup",
   },
   {
     id: "work-branded-bamboo-tumbler",

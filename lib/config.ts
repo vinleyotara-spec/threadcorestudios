@@ -65,11 +65,25 @@ export const siteConfig = {
 
   nav: [
     { label: "Home", href: "/" },
-    { label: "Products & Services", href: "/services" },
+    {
+      label: "Products & Services",
+      href: "/services",
+      allLabel: "All products & services",
+      children: [
+        { label: "Printing", href: "/services#printing" },
+        { label: "Branding", href: "/services#apparel-branding" },
+        { label: "Embroidery", href: "/services#embroidery" },
+        { label: "Uniforms", href: "/services#apparel-manufacturing" },
+        { label: "Promotional Products", href: "/services#promotional-products" },
+        { label: "Corporate Gifts", href: "/services#corporate-gifts" },
+        { label: "Custom Products", href: "/services#custom-products" },
+      ],
+    },
     {
       // Dropdown: the sectors we make uniforms and workwear for (links to each service page).
       label: "Industries",
       href: "/services#apparel-manufacturing",
+      allLabel: "All uniforms",
       children: [
         { label: "Corporate", href: "/services/corporate-uniforms" },
         { label: "Healthcare", href: "/services/healthcare-uniforms" },

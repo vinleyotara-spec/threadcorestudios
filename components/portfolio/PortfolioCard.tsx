@@ -27,6 +27,7 @@ export function PortfolioCard({
           alt={project.title}
           fill
           priority={priority}
+          quality={90}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
@@ -35,7 +36,7 @@ export function PortfolioCard({
             Sample
           </span>
         )}
-        {project.isIllustration && <IllustrationChip label={project.imageLabel} note={project.imageNote} />}
+        {project.isIllustration && <IllustrationChip label={project.imageLabel} />}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

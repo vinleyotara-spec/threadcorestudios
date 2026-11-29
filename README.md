@@ -90,7 +90,7 @@ public/images/placeholders/         Temporary illustrations (replace with real p
 
 ## Homepage format
 
-The homepage follows a fixed structure (see `app/page.tsx`): Hero with a single "Get started" button, **The value of our
+The homepage follows the structure in `app/page.tsx` (it also has **Explore all categories** after the hero and a **Made by Threadcore** photo gallery before the customers): Hero with a single "Get started" button, **The value of our
 solutions**, **Our solutions** (three cards), **Our customers** (scrolling logos + testimonials), **Get started today!**
 (form, phone, WhatsApp) and **You might also like** (three tiles), then the footer. The header's "Get Started" button
 jumps to the form (`/#get-started`). Copy for these sections is in `lib/content.ts`; testimonials live in `lib/testimonials.ts`
@@ -169,10 +169,11 @@ Some images are **illustrations** (AI-generated pictures in `public/images/illus
 an honest caption. When you have real photos, replace the image path and delete the flag. Never present an illustration
 as a completed client job.
 
-### Design mockups
-Digital designs live in `public/images/mockups/`. Mark them `isIllustration: true` with `imageNote: "Design mockup"`
-(services use `imageIsIllustration: true`) so they are labelled as designs, not photos of finished garments. Show a
-client's logo or crest only with their OK.
+### Photo quality
+Put each original photo in `assets/photo-originals/work/` and run `python3 scripts/enhance-photos.py name.jpg`
+(needs `pip install opencv-python-headless numpy`). It cleans noise, enlarges small photos (at most 2x), balances
+exposure and sharpens, writing to `public/images/work/`. Originals are never changed. Phone originals sent without
+WhatsApp compression give far better results than any processing.
 
 ### Page copy
 Edit [lib/content.ts](lib/content.ts). The About page copy is placeholder text with no invented

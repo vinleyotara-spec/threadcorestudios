@@ -23,8 +23,6 @@ export interface ServiceCardData {
   illustration?: boolean;
   /** What the illustration shows, e.g. "Scrubs". */
   imageLabel?: string;
-  /** Label word, e.g. "Design mockup" (defaults to "Illustration"). */
-  imageNote?: string;
 }
 
 export function ServiceCard({
@@ -43,11 +41,12 @@ export function ServiceCard({
           alt=""
           fill
           priority={priority}
+          quality={90}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <StatusBadge status={card.status} className="absolute left-3 top-3" />
-        {card.illustration && <IllustrationChip label={card.imageLabel} note={card.imageNote} />}
+        {card.illustration && <IllustrationChip label={card.imageLabel} />}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

@@ -5,16 +5,7 @@ import { cn } from "@/lib/utils";
  * job. Shows what the picture is ("Scrubs", "Embroidery"...) plus the word "Illustration".
  * Place inside a `relative` image container.
  */
-export function IllustrationChip({
-  label,
-  note = "Illustration",
-  className,
-}: {
-  label?: string;
-  /** What kind of picture this is, e.g. "Illustration" or "Design mockup". */
-  note?: string;
-  className?: string;
-}) {
+export function IllustrationChip({ label, className }: { label?: string; className?: string }) {
   return (
     <span
       className={cn(
@@ -30,7 +21,7 @@ export function IllustrationChip({
           </span>
         </>
       )}
-      <span className="opacity-80">{note}</span>
+      <span className="opacity-80">Illustration</span>
     </span>
   );
 }

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/shared/Button";
+import { SiteSearch } from "@/components/layout/SiteSearch";
 import { Logo } from "@/components/shared/Logo";
 import { WhatsAppLink } from "@/components/shared/WhatsAppLink";
 import { siteConfig } from "@/lib/config";
@@ -12,10 +13,15 @@ import { whatsappMessages } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 
+const industryPaths = siteConfig.nav.find((i) => i.label === "Industries")?.children?.map((c) => c.href) ?? [];
+
 function isActive(pathname: string, item: NavItem) {
-  if (item.children) return item.children.some((c) => pathname === c.href);
+  if (item.label === "Industries") return industryPaths.includes(pathname);
   const path = item.href.split("#")[0] || "/";
-  return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
+  if (path === "/") return pathname === "/";
+  // A sector page highlights "Industries", not "Products & Services".
+  if (path === "/services" && industryPaths.includes(pathname)) return false;
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export function Navbar() {
@@ -63,12 +69,12 @@ export function Navbar() {
       <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
 
-        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
           {siteConfig.nav.map((item) => {
             const active = isActive(pathname, item);
             if (item.children) {
               const open = openDropdown === item.label;
-              const menuId = `menu-${item.label.toLowerCase()}`;
+              const menuId = `menu-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
               return (
                 <div key={item.label} className="relative">
                   <button
@@ -107,7 +113,7 @@ export function Navbar() {
                             href={item.href}
                             className="block rounded-xl px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-sunken"
                           >
-                            All uniforms &rarr;
+                            {item.allLabel} &rarr;
                           </Link>
                         </li>
                       </ul>
@@ -125,6 +131,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SiteSearch />
           {/* Wrapped (not `hidden` on the link itself) because the button's own display class would override it. */}
           <div className="hidden sm:block">
             <ButtonLink href={siteConfig.getStartedCta.href}>{siteConfig.getStartedCta.label}</ButtonLink>
@@ -132,7 +139,7 @@ export function Navbar() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -144,7 +151,7 @@ export function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-canvas lg:hidden">
+      <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-canvas xl:hidden">
         <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col px-5 py-4 sm:px-8">
           {siteConfig.nav.map((item) => {
             const active = isActive(pathname, item);
@@ -155,7 +162,7 @@ export function Navbar() {
                   <button
                     type="button"
                     aria-expanded={open}
-                    aria-controls={`mobile-sub-${item.label.toLowerCase()}`}
+                    aria-controls={`mobile-sub-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                     onClick={() => setMobileSub(open ? null : { label: item.label, path: pathname })}
                     className={cn(
                       "flex w-full items-center justify-between py-4 font-display text-2xl tracking-tight",
@@ -165,7 +172,7 @@ export function Navbar() {
                     {item.label}
                     <ChevronDown aria-hidden="true" className={cn("size-5 transition-transform", open && "rotate-180")} />
                   </button>
-                  <ul id={`mobile-sub-${item.label.toLowerCase()}`} hidden={!open} className="pb-3 pl-3">
+                  <ul id={`mobile-sub-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`} hidden={!open} className="pb-3 pl-3">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link href={child.href} className="block py-2.5 text-lg text-body">
@@ -175,7 +182,7 @@ export function Navbar() {
                     ))}
                     <li>
                       <Link href={item.href} className="block py-2.5 text-lg font-semibold text-accent">
-                        All uniforms &rarr;
+                        {item.allLabel} &rarr;
                       </Link>
                     </li>
                   </ul>

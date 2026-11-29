@@ -27,6 +27,7 @@ export function SolutionsSection() {
                     src={s.image}
                     alt=""
                     fill
+                    quality={90}
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />

@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // 90 is used for work photos; 75 stays the default for everything else.
+    qualities: [75, 90],
+  },
   async headers() {
     return [
       {
