@@ -19,14 +19,19 @@ export interface Nameable {
 
 /** Words used before a name when addressing someone: kept together with the name. */
 const TITLE =
-  /^(mr|mrs|ms|miss|dr|prof|pastor|pst|rev|bishop|madam|mdm|eng|hon|sir|fr|sr|mwalimu|mzee|mama|baba|aunt|auntie|aunty|uncle|cucu|shosh)\.?$/i;
+  /^(mr|mrs|ms|miss|dr|prof|pastor|pst|past|rev|bishop|madam|mdm|eng|hon|sir|fr|sr|mwalimu|mzee|mama|baba|aunt|auntie|aunty|uncle|cucu|shosh|wuod|nyar)\.?$/i;
 
 /**
  * Notes people put in front of a saved name: "Client Caroline", "My Boss James",
  * and vehicle brands used to remember where they met someone: "Isuzu Anthony Kiplangat".
+ * The client's name is the word after these. Includes common misspellings
+ * ("Iauzu", "Isuxu", "Clent"); real names that look similar, like Clement, are not listed.
  */
 const LEADING_NOTE =
-  /^(client|customer|my|the|boss|bro|sis|cuz|isuzu|isu|isuz|iauzu|izuzu|isuzi|tata|fuso|hino|scania|mitsubishi|toyota|nissan|mercedes|benz|volvo|dongfeng|faw|sinotruk|howo|shacman|ud|canter|truck|lorry)$/i;
+  /^(clients?|clent|cleint|clint|cliet|cliant|clinet|lient|customers?|my|the|boss|bro|sis|cuz|isuzu|isu|isuu|isuz|isuzi|isuzh|isuzj|isuzr|isuzy|isuxu|iauzu|izuzu|tata|fuso|hino|scania|mitsubishi|toyota|nissan|mercedes|benz|volvo|dongfeng|faw|sinotruk|howo|shacman|ud|canter|truck|lorry)$/i;
+
+/** "Isuzujames" or "IsuzuVictor": a brand typed without a space before the name. */
+const GLUED_BRAND = /^(isuzu|fuso|tata|client)(?=[a-z]{3,})/i;
 
 /** A leading word that means the contact is an office, not a person. */
 const OFFICE_LEAD = /^(accounts?|office|reception|admin|sales|info|procurement|finance|hr)$/i;
@@ -48,9 +53,20 @@ function tidyWord(word: string): string {
  * "+254 712 ..." -> "". An empty result means "greet them as 'there'".
  */
 export function suggestCallName(saved: string): string {
-  let words = saved.replace(/[()"“”]/g, " ").split(/\s+/).map(tidyWord).filter(Boolean);
+  const spaced = saved
+    .replace(/[()"“”]/g, " ")
+    // "Isuzu.Augustine", "Faw/Isuzu" -> separate words
+    .replace(/(\p{L})[./](\p{L})/gu, "$1 $2")
+    .replace(/\//g, " ");
+  let words = spaced
+    .split(/\s+/)
+    .flatMap((w) => w.replace(GLUED_BRAND, "$1 ").split(" "))
+    .map(tidyWord)
+    .filter(Boolean);
   if (words.length === 0) return "";
   if (OFFICE_LEAD.test(words[0])) return "";
+  // "Zuku Customer Care", "Safaricom Customer Care": a helpline, not a person.
+  if (/\bcustomer\s+care\b/i.test(saved)) return "";
   while (words.length > 1 && LEADING_NOTE.test(words[0])) words = words.slice(1);
 
   const companyAt = words.findIndex((w) => COMPANY.test(w));
@@ -63,7 +79,8 @@ export function suggestCallName(saved: string): string {
   if (TITLE.test(first)) {
     const next = words[1];
     if (!next || /\d/.test(next) || COMPANY.test(next) || next.length < 2) return "";
-    return `${first.replace(/\.$/, "")} ${next}`;
+    const title = first.replace(/\.$/, "");
+    return `${/^(past|pst)$/i.test(title) ? "Pastor" : title} ${next}`;
   }
   if (LEADING_NOTE.test(first)) return "";
   return first;
