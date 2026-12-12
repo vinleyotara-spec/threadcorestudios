@@ -99,6 +99,15 @@ create policy "Public can read portfolio projects"
 revoke all on public.enquiries        from anon, authenticated;
 revoke all on public.contact_messages from anon, authenticated;
 
+-- Newer Supabase projects don't grant table access to API roles automatically,
+-- so grant it explicitly: the server (service role) can do everything, and
+-- the public can only read services and portfolio (filtered by the policies above).
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete
+  on public.services, public.portfolio_projects, public.enquiries, public.contact_messages
+  to service_role;
+grant select on public.services, public.portfolio_projects to anon, authenticated;
+
 -- ---------------------------------------------------------------------------
 -- Storage: private bucket for customer artwork uploads
 -- ---------------------------------------------------------------------------

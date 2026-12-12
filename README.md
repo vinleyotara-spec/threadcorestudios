@@ -51,6 +51,53 @@ View them in the Supabase dashboard (a proper admin screen is Phase 4).
 **Until Supabase is configured**, the quote and contact forms show a friendly message and offer to
 send the details on WhatsApp instead. Nothing is silently lost.
 
+## Messaging your clients (admin area)
+
+`/admin` is the studio's back office: website enquiries, the client list, and WhatsApp offers addressed to each client
+by name. Screens: **Overview**, **Enquiries**, **Clients**, **Send an offer**, **Saved messages** and **History**.
+
+### One-time set-up
+
+1. **Database.** In the Supabase SQL Editor run [supabase/messaging.sql](supabase/messaging.sql) (after `schema.sql`).
+   It creates `clients`, `campaigns`, `message_log` and `message_templates`, all private. Client numbers live only in
+   Supabase, never in this (public) repository.
+2. **Admin sign-in.** In Vercel add `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (see `.env.example`), then redeploy.
+   A sign-in lasts 30 days per device.
+3. **Optional: automatic WhatsApp (Meta Cloud API).** Not needed for one-by-one sending. Needs a Meta Business account,
+   a verified business, and a phone number registered to the API (a number used in the normal WhatsApp app must be
+   migrated unless you use Meta's coexistence option). Create a **Marketing** template with exactly two variables and
+   get it approved, for example:
+
+   > Hi {{1}}, {{2}} Reply STOP to opt out.
+
+   Then set `WHATSAPP_TOKEN` (a permanent System User token), `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TEMPLATE_NAME`,
+   and optionally `WHATSAPP_TEMPLATE_PREVIEW` with the template text above.
+
+### Using it
+
+- **Enquiries:** every quote request and contact message from the website. Set a status (New, Contacted, Quote sent,
+  Won, Lost), **Reply on WhatsApp** with the client's name already typed, call, email, open uploaded artwork, and
+  **Save as client** so they get future offers.
+- **Clients:** import a Google Contacts CSV (names stay as saved) or add people one by one. **Call them** sets the name
+  used in messages. **WhatsApp** opens a chat with that client. **Opt out** removes them from every offer.
+  **Export to CSV** downloads a backup.
+- **Send an offer:** pick everyone or one group, write the offer with `{first_name}` or `{name}` (or load a saved
+  message), **Preview and check**, then choose:
+  - **One by one from my phone** (works now, free): each client appears in turn with their message; tap
+    **Open WhatsApp**, press send, then **Sent – next client**. You can add a personal line before opening.
+  - **Automatically** (only once the Meta API is connected): sent in small batches; each message is claimed before it
+    goes out, so nothing is sent twice.
+- **Saved messages:** reusable offers, with starter examples.
+- **History:** who got each offer; continue an unfinished one; retry failed automatic messages.
+
+### Rules to keep (Kenya and WhatsApp)
+
+- Only message people who have dealt with you or agreed to hear from you, and always honour a request to stop
+  (Data Protection Act, 2019). Include an opt-out line such as "Reply STOP to opt out".
+- WhatsApp can lower your sending limits or block the number if many people report or block you. Fewer, relevant
+  offers beat frequent blasts.
+- Replies of "STOP" are not detected automatically yet: when someone replies STOP, mark them **Opt out** in Clients.
+
 ## Project structure
 
 ```
