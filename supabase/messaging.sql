@@ -86,3 +86,11 @@ group by campaign_id;
 revoke all on public.clients, public.campaigns, public.message_log,
               public.message_templates, public.campaign_stats
   from anon, authenticated;
+
+-- Newer Supabase projects don't grant table access automatically: the server
+-- (service role, used only by /api/admin/*) needs it explicitly.
+grant usage on schema public to service_role;
+grant select, insert, update, delete
+  on public.clients, public.campaigns, public.message_log, public.message_templates
+  to service_role;
+grant select on public.campaign_stats to service_role;
