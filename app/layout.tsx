@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Poppins } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
+import { HideOnAdmin } from "@/components/layout/HideOnAdmin";
 import { Navbar } from "@/components/layout/Navbar";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
@@ -70,12 +71,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Navbar />
+        <HideOnAdmin>
+          <Navbar />
+        </HideOnAdmin>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
-        <WhatsAppButton message={whatsappMessages.general()} />
+        <HideOnAdmin>
+          <Footer />
+          <WhatsAppButton message={whatsappMessages.general()} />
+        </HideOnAdmin>
       </body>
     </html>
   );
