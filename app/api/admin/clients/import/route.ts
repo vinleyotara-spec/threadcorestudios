@@ -1,5 +1,6 @@
 import { adminGuard, fail, ok, readJson } from "@/lib/admin-api";
 import { readContactsCsv } from "@/lib/csv";
+import { suggestCallName } from "@/lib/personalise";
 
 const CHUNK = 400;
 
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
 
   const extraTags =
     typeof body?.tag === "string" && body.tag.trim() ? [body.tag.trim().slice(0, 40)] : [];
-  const parsed = readContactsCsv(csv, 5000);
+  const parsed = readContactsCsv(csv, 10000);
   if (parsed.contacts.length === 0) {
     return fail(
       "validation",
@@ -42,13 +43,20 @@ export async function POST(request: Request) {
     for (const row of data ?? []) existing.set(row.phone, { id: row.id, name: row.name, tags: row.tags ?? [] });
   }
 
-  const fresh: Array<{ name: string; phone: string; tags: string[] }> = [];
+  const fresh: Array<{ name: string; preferred_name: string | null; phone: string; tags: string[] }> = [];
   let updated = 0;
   for (const contact of parsed.contacts) {
     const tags = [...new Set([...contact.tags, ...extraTags])].slice(0, 20);
     const have = existing.get(contact.phone);
     if (!have) {
-      fresh.push({ name: contact.name.slice(0, 120), phone: contact.phone, tags });
+      // Suggest a clean "Call them" name when the saved name carries notes ("Client Caroline Kamutu" -> "Caroline").
+      const callName = suggestCallName(contact.name);
+      fresh.push({
+        name: contact.name.slice(0, 120),
+        preferred_name: callName && callName !== contact.name ? callName.slice(0, 120) : null,
+        phone: contact.phone,
+        tags,
+      });
       continue;
     }
     const mergedTags = [...new Set([...have.tags, ...tags])].slice(0, 20);
