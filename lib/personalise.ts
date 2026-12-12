@@ -1,11 +1,13 @@
 /**
  * Fills a message template with a client's name.
  *
- *   {name}        what you call them: the "preferred name" if you set one,
- *                 otherwise the name saved in the contact list
- *   {first_name}  the first word of that name
+ *   {name}        what you call them: their "Call them" name if set, otherwise a
+ *                 cleaned version of the saved contact name (see suggestCallName)
+ *   {first_name}  the first word of that name, keeping a title with it
+ *                 ("Mr Otieno" stays "Mr Otieno", "Caroline Kamutu" becomes "Caroline")
  *
- * If a client has no name, "there" is used, so "Hi {name}" reads "Hi there".
+ * If no usable name is left (a company, or a number saved as the name), "there"
+ * is used, so "Hi {first_name}" reads "Hi there".
  */
 
 export const NAME_FALLBACK = "there";
@@ -15,13 +17,72 @@ export interface Nameable {
   preferred_name?: string | null;
 }
 
+/** Words used before a name when addressing someone: kept together with the name. */
+const TITLE =
+  /^(mr|mrs|ms|miss|dr|prof|pastor|pst|rev|bishop|madam|mdm|eng|hon|sir|fr|sr|mwalimu|mzee|mama|baba|aunt|auntie|aunty|uncle|cucu|shosh)\.?$/i;
+
+/**
+ * Notes people put in front of a saved name: "Client Caroline", "My Boss James",
+ * and vehicle brands used to remember where they met someone: "Isuzu Anthony Kiplangat".
+ */
+const LEADING_NOTE =
+  /^(client|customer|my|the|boss|bro|sis|cuz|isuzu|isu|isuz|iauzu|izuzu|isuzi|tata|fuso|hino|scania|mitsubishi|toyota|nissan|mercedes|benz|volvo|dongfeng|faw|sinotruk|howo|shacman|ud|canter|truck|lorry)$/i;
+
+/** A leading word that means the contact is an office, not a person. */
+const OFFICE_LEAD = /^(accounts?|office|reception|admin|sales|info|procurement|finance|hr)$/i;
+
+/** Company markers: with at most one word before them, the contact is a business. */
+const COMPANY = /^(ltd|limited|co|company|enterprises?|industries|investments?|agency|agencies|sacco|international|trading|traders|millers|construction|foundation|school|academy|college|university|church|ministries|hotel|bank|group|services|solutions|online|acc|account)$/i;
+
+function tidyWord(word: string): string {
+  const w = word.replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N}]+$/gu, "");
+  if (!w) return "";
+  if (w.length > 1 && w === w.toUpperCase()) return w[0] + w.slice(1).toLowerCase();
+  return w[0].toUpperCase() + w.slice(1);
+}
+
+/**
+ * Suggests what to call someone from the name saved in a phone, which often
+ * carries notes: "Client Caroline Kamutu" -> "Caroline", "MR OTIENO" -> "Mr Otieno",
+ * "Brenda Jacks Wife FUSO" -> "Brenda", "Carbacid Ltd FUSO" -> "" (a company),
+ * "+254 712 ..." -> "". An empty result means "greet them as 'there'".
+ */
+export function suggestCallName(saved: string): string {
+  let words = saved.replace(/[()"“”]/g, " ").split(/\s+/).map(tidyWord).filter(Boolean);
+  if (words.length === 0) return "";
+  if (OFFICE_LEAD.test(words[0])) return "";
+  while (words.length > 1 && LEADING_NOTE.test(words[0])) words = words.slice(1);
+
+  const companyAt = words.findIndex((w) => COMPANY.test(w));
+  if (companyAt !== -1 && companyAt <= 1) return "";
+
+  const first = words[0];
+  if (/\d/.test(first) || first.startsWith("+") || first.length < 2) return "";
+  // "Debra's Teacher" describes someone by their relation to another person.
+  if (/['’]s$/i.test(first)) return "";
+  if (TITLE.test(first)) {
+    const next = words[1];
+    if (!next || /\d/.test(next) || COMPANY.test(next) || next.length < 2) return "";
+    return `${first.replace(/\.$/, "")} ${next}`;
+  }
+  if (LEADING_NOTE.test(first)) return "";
+  return first;
+}
+
 export function displayName(client: Nameable): string {
-  return (client.preferred_name?.trim() || client.name?.trim() || "").replace(/\s+/g, " ");
+  const chosen = client.preferred_name?.trim();
+  return (chosen || suggestCallName(client.name ?? "")).replace(/\s+/g, " ");
+}
+
+function firstNameOf(full: string): string {
+  const words = full.split(" ").filter(Boolean);
+  if (words.length > 1 && TITLE.test(words[0])) return `${words[0]} ${words[1]}`;
+  return words[0] ?? "";
 }
 
 export function renderMessage(template: string, client: Nameable): string {
   const full = displayName(client) || NAME_FALLBACK;
-  const firstName = full.split(" ")[0] || NAME_FALLBACK;
+  const firstName = firstNameOf(full) || NAME_FALLBACK;
   return template
     .replace(/\{\s*first[_ ]?name\s*\}/gi, firstName)
     .replace(/\{\s*name\s*\}/gi, full);

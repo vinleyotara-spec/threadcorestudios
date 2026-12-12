@@ -354,7 +354,7 @@ export function SendCampaign() {
                 + First name
               </button>
               <button type="button" onClick={() => insertName("{name}")} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink hover:bg-sunken">
-                + Full name
+                + Name
               </button>
             </div>
           </div>
