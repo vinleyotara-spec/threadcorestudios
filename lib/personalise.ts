@@ -10,6 +10,8 @@
  * is used, so "Hi {first_name}" reads "Hi there".
  */
 
+import { GIVEN_NAMES, PLACES, SURNAMES, TERMS } from "./name-lexicon";
+
 export const NAME_FALLBACK = "there";
 
 export interface Nameable {
@@ -56,12 +58,14 @@ export function suggestCallName(saved: string): string {
   const spaced = saved
     .replace(/[()"“”]/g, " ")
     // "Isuzu.Augustine", "Faw/Isuzu" -> separate words
-    .replace(/(\p{L})[./](\p{L})/gu, "$1 $2")
+    .replace(/(\p{L})[./]+(\p{L})/gu, "$1 $2")
     .replace(/\//g, " ");
   let words = spaced
     .split(/\s+/)
     .flatMap((w) => w.replace(GLUED_BRAND, "$1 ").split(" "))
     .map(tidyWord)
+    // "Kambua1", "Obed3": a number added to tell two contacts apart.
+    .map((w) => w.replace(/^(\p{L}{2,})\d{1,2}$/u, "$1"))
     .filter(Boolean);
   if (words.length === 0) return "";
   if (OFFICE_LEAD.test(words[0])) return "";
@@ -69,21 +73,45 @@ export function suggestCallName(saved: string): string {
   if (/\bcustomer\s+care\b/i.test(saved)) return "";
   while (words.length > 1 && LEADING_NOTE.test(words[0])) words = words.slice(1);
 
+  const key = (w: string) => w.toLowerCase();
   const companyAt = words.findIndex((w) => COMPANY.test(w));
-  if (companyAt !== -1 && companyAt <= 1) return "";
+  if (companyAt !== -1 && companyAt <= 1) {
+    // A business, unless a person's name is saved with it:
+    // "Iceberg International Ltd Cyprian Omoro" -> "Cyprian".
+    return words.slice(companyAt + 1).find((w) => isNameCandidate(w) && GIVEN_NAMES.has(key(w))) ?? "";
+  }
 
   const first = words[0];
-  if (/\d/.test(first) || first.startsWith("+") || first.length < 2) return "";
   // "Debra's Teacher" describes someone by their relation to another person.
   if (/['’]s$/i.test(first)) return "";
   if (TITLE.test(first)) {
     const next = words[1];
-    if (!next || /\d/.test(next) || COMPANY.test(next) || next.length < 2) return "";
+    if (!next || !isNameCandidate(next) || COMPANY.test(next)) return "";
     const title = first.replace(/\.$/, "");
     return `${/^(past|pst)$/i.test(title) ? "Pastor" : title} ${next}`;
   }
-  if (LEADING_NOTE.test(first)) return "";
-  return first;
+
+  // Pick a person's name, wherever it sits: "Isuzu Wamale Thomas" -> "Thomas",
+  // "Maina Isuzu Dealer Oloitoktok" -> "Maina", "Isuzu Lari Kiambu" -> "" (places only).
+  // A known given name wins; otherwise the first word that is not a place or a
+  // general term ("Kagwima Macharia" -> "Kagwima", as saved names start with the call name).
+  const candidates = words.filter(isNameCandidate);
+  const given = candidates.find((w) => GIVEN_NAMES.has(key(w)));
+  if (given) return given;
+  const other = candidates.find((w) => SURNAMES.has(key(w)) || (!PLACES.has(key(w)) && !LEADING_NOTE.test(w)));
+  if (!other) return "";
+  // With a company word further on ("Agro Irrigation ... Limited"), an unknown word
+  // is only trusted as a name when it comes first: "Wafula Millenial Agencies".
+  if (companyAt !== -1 && other !== words[0] && !SURNAMES.has(key(other))) return "";
+  return other;
+}
+
+/** A word that could be a name: letters only (hyphen or apostrophe allowed), 3+ long. */
+function isNameCandidate(word: string): boolean {
+  if (!/^\p{L}[\p{L}'’-]*$/u.test(word) || word.length < 3) return false;
+  if (/['’]s$/i.test(word)) return false;
+  const k = word.toLowerCase();
+  return !COMPANY.test(word) && !OFFICE_LEAD.test(word) && !(TERMS.has(k) && !GIVEN_NAMES.has(k) && !SURNAMES.has(k));
 }
 
 export function displayName(client: Nameable): string {
