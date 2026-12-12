@@ -1,7 +1,6 @@
 import { adminGuard, fail, isUuid, ok } from "@/lib/admin-api";
 import { displayName, NAME_FALLBACK } from "@/lib/personalise";
-import { sendSms, type SendResult } from "@/lib/sms";
-import { sendWhatsAppTemplate } from "@/lib/whatsapp-api";
+import { isWhatsAppConfigured, sendWhatsAppTemplate, type SendResult } from "@/lib/whatsapp-api";
 
 export const maxDuration = 60;
 
@@ -15,10 +14,11 @@ interface ClientRef {
 }
 
 /**
- * Sends the next few queued messages of a campaign and reports what is left.
- * The page calls this repeatedly until nothing remains, so a long list never
- * hits a time limit. Each message is "claimed" (queued -> sending) before it is
- * sent, so pressing the button twice, or two tabs, can never send one twice.
+ * Automatic sending (WhatsApp Business API): sends the next few lined-up
+ * messages and reports what is left. The page calls this repeatedly until
+ * nothing remains, so a long list never hits a time limit. Each message is
+ * "claimed" (queued -> sending) before it is sent, so pressing the button
+ * twice, or two tabs, can never send one twice.
  */
 export async function POST(request: Request, ctx: RouteContext<"/api/admin/campaigns/[id]/send">) {
   const guard = await adminGuard(request);
@@ -26,10 +26,12 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/campa
   const db = guard.db;
 
   const { id } = await ctx.params;
-  if (!isUuid(id)) return fail("bad_request", "Unknown campaign.", 404);
+  if (!isUuid(id)) return fail("bad_request", "Unknown offer.", 404);
 
-  const { data: campaign } = await db.from("campaigns").select("id, channel").eq("id", id).maybeSingle();
-  if (!campaign) return fail("not_found", "Campaign not found.", 404);
+  const { data: campaign } = await db.from("campaigns").select("id, mode").eq("id", id).maybeSingle();
+  if (!campaign) return fail("not_found", "Offer not found.", 404);
+  if (campaign.mode !== "api") return fail("bad_request", "This offer is sent one by one from your phone.", 400);
+  if (!isWhatsAppConfigured()) return fail("not_configured", "Automatic WhatsApp isn't connected.", 503);
 
   const { data: next, error } = await db
     .from("message_log")
@@ -53,7 +55,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/campa
       .update({ status: "sending" })
       .in("id", next.map((r) => r.id))
       .eq("status", "queued")
-      .select("id, phone, rendered, client_id, clients(name, preferred_name, opted_out)");
+      .select("id, phone, rendered, clients(name, preferred_name, opted_out)");
     if (claimError) {
       console.error("[admin/send] claim failed:", claimError.message);
       return fail("db_error", "Couldn't start sending.", 500);
@@ -64,15 +66,18 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/campa
       const rawClient = row.clients as unknown as ClientRef | ClientRef[] | null;
       const client = Array.isArray(rawClient) ? rawClient[0] : rawClient;
 
-      let result: SendResult;
       if (!client || client.opted_out) {
-        result = { ok: false, error: "Skipped: client was removed or opted out." };
-      } else if (campaign.channel === "sms") {
-        result = await sendSms(row.phone, row.rendered);
-      } else {
-        result = await sendWhatsAppTemplate(row.phone, displayName(client) || NAME_FALLBACK, row.rendered);
+        await db
+          .from("message_log")
+          .update({ status: "skipped", error: "Client was removed or opted out." })
+          .eq("id", row.id);
+        return;
       }
-
+      const result: SendResult = await sendWhatsAppTemplate(
+        row.phone,
+        displayName(client) || NAME_FALLBACK,
+        row.rendered,
+      );
       await db
         .from("message_log")
         .update(

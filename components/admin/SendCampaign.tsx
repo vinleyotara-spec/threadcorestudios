@@ -1,17 +1,18 @@
 "use client";
 
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { adminFetch, runCampaign, type SendProgress } from "@/components/admin/api";
+import type { SavedMessage } from "@/components/admin/SavedMessages";
 import { Card, Notice, ProgressBar, inputCls, labelCls } from "@/components/admin/ui";
 import { buttonStyles } from "@/components/shared/Button";
-import { renderMessage, smsSegments } from "@/lib/personalise";
+import { renderMessage } from "@/lib/personalise";
+import { cn } from "@/lib/utils";
 
-type Channel = "sms" | "whatsapp";
+type Mode = "manual" | "api";
 
 interface Status {
-  sms: boolean;
-  smsSandbox: boolean;
-  whatsapp: boolean;
+  whatsappApi: boolean;
   whatsappTemplatePreview: string | null;
 }
 
@@ -22,18 +23,22 @@ interface Preview {
 
 type Phase = "compose" | "confirm" | "sending" | "done";
 
-/** Shows what a WhatsApp client will see, using the template text if you've told us it. */
-function whatsappView(templatePreview: string | null, name: string, offer: string): string {
+/** What an automatic (template) message looks like, using the template text if you've told us it. */
+function templateView(templatePreview: string | null, name: string, offer: string): string {
   if (!templatePreview) return `Hi ${name}, ${offer}`;
   return templatePreview.replace(/\{\{\s*1\s*\}\}/g, name).replace(/\{\{\s*2\s*\}\}/g, offer);
 }
 
 export function SendCampaign() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [status, setStatus] = useState<Status | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const [activeClients, setActiveClients] = useState<number | null>(null);
+  const [saved, setSaved] = useState<SavedMessage[]>([]);
 
-  const [channel, setChannel] = useState<Channel>("sms");
+  const [mode, setMode] = useState<Mode>("manual");
   const [tag, setTag] = useState("");
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
@@ -52,31 +57,37 @@ export function SendCampaign() {
 
   const stopRef = useRef(false);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const templateParam = searchParams.get("template");
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [s, c] = await Promise.all([
+      const [s, c, t] = await Promise.all([
         adminFetch<Status>("/api/admin/status"),
         adminFetch<{ clients: Array<{ tags: string[]; opted_out: boolean }> }>("/api/admin/clients"),
+        adminFetch<{ templates: SavedMessage[] }>("/api/admin/templates"),
       ]);
       if (cancelled) return;
-      if (s.ok) {
-        setStatus(s.data);
-        if (!s.data.sms && s.data.whatsapp) setChannel("whatsapp");
-      }
+      if (s.ok) setStatus(s.data);
       if (c.ok) {
         const active = c.data.clients.filter((x) => !x.opted_out);
         setActiveClients(active.length);
         setTags([...new Set(active.flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b)));
       }
+      if (t.ok) {
+        setSaved(t.data.templates);
+        const chosen = templateParam ? t.data.templates.find((x) => x.id === templateParam) : undefined;
+        if (chosen) {
+          setBody(chosen.body);
+          setName(chosen.title);
+        }
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [templateParam]);
 
-  // Don't let the tab close in the middle of a send without a warning.
   useEffect(() => {
     if (phase !== "sending") return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -84,9 +95,9 @@ export function SendCampaign() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [phase]);
 
-  const channelReady = channel === "sms" ? status?.sms : status?.whatsapp;
-  const sample = useMemo(() => renderMessage(body, { name: "Wanjiru" }), [body]);
-  const sms = useMemo(() => smsSegments(sample), [sample]);
+  const apiReady = Boolean(status?.whatsappApi);
+  const sample = useMemo(() => renderMessage(body, { name: "Wanjiru Kamau" }), [body]);
+  const exampleView = mode === "api" ? templateView(status?.whatsappTemplatePreview ?? null, "Wanjiru Kamau", sample) : sample;
 
   function insertName(placeholder: string) {
     const el = textRef.current;
@@ -100,11 +111,20 @@ export function SendCampaign() {
     });
   }
 
+  async function saveForLater() {
+    const title = window.prompt("Give this message a short title:", name || "Offer");
+    if (!title) return;
+    const res = await adminFetch<{ id: string }>("/api/admin/templates", { json: { title, body } });
+    if (!res.ok) return setError(res.message);
+    setSaved((list) => [{ id: res.data.id, title, body }, ...list]);
+    setInfo(`Saved as “${title}”.`);
+  }
+
   async function sendTest() {
     setBusy(true);
     setError("");
     setInfo("");
-    const res = await adminFetch("/api/admin/test", { json: { channel, phone: testPhone, name: testName, body } });
+    const res = await adminFetch("/api/admin/test", { json: { phone: testPhone, name: testName, body } });
     setBusy(false);
     if (!res.ok) return setError(res.message);
     setInfo("Test message sent. Check that phone.");
@@ -114,25 +134,31 @@ export function SendCampaign() {
     setBusy(true);
     setError("");
     setInfo("");
-    const res = await adminFetch<Preview>("/api/admin/campaigns", { json: { preview: true, channel, body, tag } });
+    const res = await adminFetch<Preview>("/api/admin/campaigns", { json: { preview: true, mode, body, tag } });
     setBusy(false);
     if (!res.ok) return setError(res.message);
     setPreview(res.data);
     setPhase("confirm");
   }
 
-  async function startSending() {
+  async function create() {
     setBusy(true);
     setError("");
     const created = await adminFetch<{ id: string; count: number }>("/api/admin/campaigns", {
-      json: { channel, body, tag, name },
+      json: { mode, body, tag, name },
     });
+    if (!created.ok) {
+      setBusy(false);
+      return setError(created.message);
+    }
+    if (mode === "manual") {
+      router.push(`/admin/offer?id=${created.data.id}`);
+      return;
+    }
     setBusy(false);
-    if (!created.ok) return setError(created.message);
     setCampaignId(created.data.id);
     setTotal(created.data.count);
     setProgress({ sent: 0, failed: 0, remaining: created.data.count });
-    setPaused(false);
     await drive(created.data.id);
   }
 
@@ -142,11 +168,8 @@ export function SendCampaign() {
     setPhase("sending");
     const result = await runCampaign(id, setProgress, () => stopRef.current);
     if (result.error) setError(`Sending stopped: ${result.error} You can continue it from History.`);
-    if (result.finished) setPhase("done");
-    else {
-      setPaused(true);
-      setPhase("done");
-    }
+    setPaused(!result.finished);
+    setPhase("done");
   }
 
   function reset() {
@@ -163,7 +186,7 @@ export function SendCampaign() {
   if (phase === "sending") {
     const done = progress.sent + progress.failed;
     return (
-      <Card title="Sending…">
+      <Card title="Sending automatically…">
         <ProgressBar done={done} total={total} />
         <p className="mt-3 text-sm text-body">
           {done} of {total} done · {progress.sent} sent{progress.failed ? ` · ${progress.failed} failed` : ""}
@@ -183,23 +206,15 @@ export function SendCampaign() {
           {progress.sent} sent{progress.failed ? `, ${progress.failed} failed` : ""}
           {paused && progress.remaining > 0 ? `, ${progress.remaining} still waiting` : ""}.
         </p>
-        {error ? (
-          <div className="mt-3">
-            <Notice kind="error">{error}</Notice>
-          </div>
-        ) : null}
+        {error ? <div className="mt-3"><Notice kind="error">{error}</Notice></div> : null}
         <div className="mt-4 flex flex-wrap gap-3">
           {paused ? (
             <button type="button" onClick={() => void drive(campaignId)} className={buttonStyles("primary", "md")}>
               Continue sending
             </button>
           ) : null}
-          <a href="/admin/history" className={buttonStyles("outline", "md")}>
-            See history
-          </a>
-          <button type="button" onClick={reset} className={buttonStyles("dark", "md")}>
-            Write another message
-          </button>
+          <a href="/admin/history" className={buttonStyles("outline", "md")}>See history</a>
+          <button type="button" onClick={reset} className={buttonStyles("dark", "md")}>Send another offer</button>
         </div>
       </Card>
     );
@@ -207,89 +222,89 @@ export function SendCampaign() {
 
   if (phase === "confirm" && preview) {
     return (
-      <div className="space-y-5">
-        <Card title="Check before sending">
-          <p className="text-sm text-body">
-            This will send <strong>{preview.count}</strong> {channel === "sms" ? "SMS" : "WhatsApp"} message
-            {preview.count === 1 ? "" : "s"}
-            {tag ? ` to the “${tag}” group` : " to all your clients"}. Clients who opted out are left out.
-          </p>
-          <p className="mt-4 text-sm font-medium text-ink">How it will look for the first few:</p>
-          <ul className="mt-2 space-y-2">
-            {preview.samples.map((s, i) => (
-              <li key={i} className="rounded-lg border border-line bg-canvas p-3 text-sm text-body">
-                <span className="mb-1 block text-xs font-medium text-muted">To {s.to}</span>
-                <span className="whitespace-pre-wrap">
-                  {channel === "whatsapp" ? whatsappView(status?.whatsappTemplatePreview ?? null, s.name, s.text) : s.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {channel === "sms" && sms.segments > 1 ? (
-            <div className="mt-3">
-              <Notice kind="warn">
-                This is {sms.segments} SMS parts per client, and you pay for each part. Shorter costs less.
-              </Notice>
-            </div>
-          ) : null}
-          {error ? (
-            <div className="mt-3">
-              <Notice kind="error">{error}</Notice>
-            </div>
-          ) : null}
-          <div className="mt-5 flex flex-wrap gap-3">
-            <button type="button" disabled={busy} onClick={startSending} className={buttonStyles("primary", "md")}>
-              {busy ? "Starting…" : `Send to ${preview.count} client${preview.count === 1 ? "" : "s"} now`}
-            </button>
-            <button type="button" disabled={busy} onClick={() => setPhase("compose")} className={buttonStyles("outline", "md")}>
-              Back and edit
-            </button>
-          </div>
-        </Card>
-      </div>
+      <Card title="Check before you start">
+        <p className="text-sm text-body">
+          <strong>{preview.count}</strong> client{preview.count === 1 ? "" : "s"}
+          {tag ? ` in the “${tag}” group` : ""} will get this offer{" "}
+          {mode === "manual" ? (
+            <>
+              <strong>one by one from your phone</strong>. Next you&rsquo;ll see each client in turn: tap{" "}
+              <em>Open WhatsApp</em>, press send, and move to the next.
+            </>
+          ) : (
+            <>
+              <strong>automatically</strong> through the WhatsApp Business API.
+            </>
+          )}{" "}
+          Clients who opted out are left out.
+        </p>
+        <p className="mt-4 text-sm font-medium text-ink">How it reads for the first few:</p>
+        <ul className="mt-2 space-y-2">
+          {preview.samples.map((s, i) => (
+            <li key={i} className="rounded-lg border border-line bg-[#e7f8e5] p-3 text-sm text-body">
+              <span className="mb-1 block text-xs font-medium text-muted">To {s.to}</span>
+              <span className="whitespace-pre-wrap">
+                {mode === "api" ? templateView(status?.whatsappTemplatePreview ?? null, s.name, s.text) : s.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {error ? <div className="mt-3"><Notice kind="error">{error}</Notice></div> : null}
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button type="button" disabled={busy} onClick={create} className={buttonStyles("primary", "md")}>
+            {busy ? "Getting ready…" : mode === "manual" ? `Start sending (${preview.count})` : `Send to ${preview.count} now`}
+          </button>
+          <button type="button" disabled={busy} onClick={() => setPhase("compose")} className={buttonStyles("outline", "md")}>
+            Back and edit
+          </button>
+        </div>
+      </Card>
     );
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-ink">Send a message</h1>
+        <h1 className="text-2xl font-semibold text-ink">Send an offer on WhatsApp</h1>
         <p className="mt-1 text-sm text-muted">
-          Write once. Each client gets it with their own name.
+          Write it once; every client gets it with their own name.
           {activeClients !== null ? ` You have ${activeClients} clients you can message.` : ""}
         </p>
       </div>
 
-      {status && !status.sms && !status.whatsapp ? (
-        <Notice kind="warn">
-          Neither SMS nor WhatsApp is connected yet, so you can write and preview messages but not send them. See the
-          set-up checklist on the Overview page.
-        </Notice>
-      ) : null}
-
       <Card>
         <fieldset>
-          <legend className={labelCls}>How should it go out?</legend>
-          <div className="flex flex-wrap gap-3">
-            {(["sms", "whatsapp"] as const).map((c) => {
-              const ready = c === "sms" ? status?.sms : status?.whatsapp;
+          <legend className={labelCls}>How do you want to send it?</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {(
+              [
+                ["manual", "One by one from my phone", "Each message opens in your WhatsApp with the name filled in. You press send. Free, personal, works now."],
+                ["api", "Automatically", apiReady ? "Sent for you through the WhatsApp Business API, using your approved template." : "Needs the WhatsApp Business API (Meta approval). Not connected yet."],
+              ] as const
+            ).map(([value, title, text]) => {
+              const disabled = value === "api" && !apiReady;
               return (
                 <label
-                  key={c}
-                  className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${
-                    channel === c ? "border-ink bg-ink text-white" : "border-line bg-surface text-body"
-                  }`}
+                  key={value}
+                  className={cn(
+                    "flex cursor-pointer gap-3 rounded-xl border p-4",
+                    mode === value ? "border-ink bg-sunken" : "border-line bg-surface",
+                    disabled && "cursor-not-allowed opacity-60",
+                  )}
                 >
                   <input
                     type="radio"
-                    name="channel"
-                    value={c}
-                    checked={channel === c}
-                    onChange={() => setChannel(c)}
-                    className="sr-only"
+                    name="mode"
+                    value={value}
+                    checked={mode === value}
+                    disabled={disabled}
+                    onChange={() => setMode(value)}
+                    className="mt-1 accent-[var(--ink)]"
                   />
-                  {c === "sms" ? "SMS" : "WhatsApp"}
-                  {status && !ready ? <span className="text-xs opacity-70">(not connected)</span> : null}
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">{title}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{text}</span>
+                  </span>
                 </label>
               );
             })}
@@ -298,43 +313,48 @@ export function SendCampaign() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="audience" className={labelCls}>
-              Who gets it?
-            </label>
+            <label htmlFor="audience" className={labelCls}>Who gets it?</label>
             <select id="audience" value={tag} onChange={(e) => setTag(e.target.value)} className={inputCls}>
               <option value="">All my clients</option>
               {tags.map((t) => (
-                <option key={t} value={t}>
-                  Only the “{t}” group
-                </option>
+                <option key={t} value={t}>Only the “{t}” group</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="campaign-name" className={labelCls}>
-              Label for your records (optional)
-            </label>
-            <input
-              id="campaign-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className={inputCls}
-              placeholder="December uniform offer"
-            />
+            <label htmlFor="campaign-name" className={labelCls}>Label for your records (optional)</label>
+            <input id="campaign-name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="December polo offer" />
           </div>
         </div>
 
         <div className="mt-5">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="message" className="text-sm font-medium text-ink">
-              Your message
-            </label>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => insertName("{name}")} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink hover:bg-sunken">
-                + Their name
-              </button>
+            <label htmlFor="message" className="text-sm font-medium text-ink">Your message</label>
+            <div className="flex flex-wrap gap-2">
+              {saved.length > 0 ? (
+                <select
+                  aria-label="Use a saved message"
+                  value=""
+                  onChange={(e) => {
+                    const chosen = saved.find((s) => s.id === e.target.value);
+                    if (chosen) {
+                      setBody(chosen.body);
+                      if (!name) setName(chosen.title);
+                    }
+                  }}
+                  className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink"
+                >
+                  <option value="">Use a saved message…</option>
+                  {saved.map((s) => (
+                    <option key={s.id} value={s.id}>{s.title}</option>
+                  ))}
+                </select>
+              ) : null}
               <button type="button" onClick={() => insertName("{first_name}")} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink hover:bg-sunken">
-                + First name only
+                + First name
+              </button>
+              <button type="button" onClick={() => insertName("{name}")} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink hover:bg-sunken">
+                + Full name
               </button>
             </div>
           </div>
@@ -347,71 +367,57 @@ export function SendCampaign() {
             onChange={(e) => setBody(e.target.value)}
             className={inputCls}
             placeholder={
-              channel === "sms"
-                ? "Hi {name}, this week only: 10% off all embroidered polos. Call or WhatsApp 0714 282 240. Threadcore Studios"
-                : "we have 10% off all embroidered polos this week. Message us to order."
+              mode === "manual"
+                ? "Hi {first_name}, this week only we have 10% off all embroidered polos. Reply here to order."
+                : "this week only we have 10% off all embroidered polos. Reply here to order."
             }
           />
           <p className="mt-1.5 text-xs text-muted">
-            {channel === "sms" ? (
-              <>
-                About {sms.length} characters · {sms.segments} SMS part{sms.segments === 1 ? "" : "s"} per client.
-              </>
-            ) : (
-              <>
-                WhatsApp starts with your approved template, which already says “Hi” and the name. Write only the offer
-                itself here.
-              </>
-            )}{" "}
-            No name saved? They are greeted as “there”.
+            {mode === "api"
+              ? "Your approved template already greets the client by name, so write only the offer here. "
+              : ""}
+            “Call them” names from your client list are used when set. No name saved? They&rsquo;re greeted as “there”.
           </p>
           {body.trim() ? (
-            <p className="mt-3 rounded-lg bg-sunken px-3 py-2 text-sm text-body">
-              <span className="text-xs font-medium text-muted">Example for “Wanjiru”: </span>
-              {channel === "whatsapp" ? whatsappView(status?.whatsappTemplatePreview ?? null, "Wanjiru", sample) : sample}
-            </p>
+            <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
+              <p className="flex-1 rounded-lg bg-[#e7f8e5] px-3 py-2 text-sm text-body">
+                <span className="block text-xs font-medium text-muted">Example for “Wanjiru Kamau”</span>
+                <span className="whitespace-pre-wrap">{exampleView}</span>
+              </p>
+              <button type="button" onClick={saveForLater} disabled={body.trim().length < 5} className={buttonStyles("ghost", "md")}>
+                Save for later
+              </button>
+            </div>
           ) : null}
         </div>
       </Card>
 
-      <Card title="Try it on your own phone first">
-        <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <div>
-            <label htmlFor="test-phone" className={labelCls}>
-              Your number
-            </label>
-            <input id="test-phone" inputMode="tel" value={testPhone} onChange={(e) => setTestPhone(e.target.value)} className={inputCls} placeholder="0714 282 240" />
+      {mode === "api" && apiReady ? (
+        <Card title="Try it on your own phone first">
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <div>
+              <label htmlFor="test-phone" className={labelCls}>Your number</label>
+              <input id="test-phone" inputMode="tel" value={testPhone} onChange={(e) => setTestPhone(e.target.value)} className={inputCls} placeholder="0714 282 240" />
+            </div>
+            <div>
+              <label htmlFor="test-name" className={labelCls}>Name to show</label>
+              <input id="test-name" value={testName} onChange={(e) => setTestName(e.target.value)} className={inputCls} placeholder="Your name" />
+            </div>
+            <button type="button" onClick={sendTest} disabled={busy || body.trim().length < 5 || !testPhone.trim()} className={buttonStyles("outline", "md")}>
+              Send test
+            </button>
           </div>
-          <div>
-            <label htmlFor="test-name" className={labelCls}>
-              Name to show
-            </label>
-            <input id="test-name" value={testName} onChange={(e) => setTestName(e.target.value)} className={inputCls} placeholder="Your name" />
-          </div>
-          <button
-            type="button"
-            onClick={sendTest}
-            disabled={busy || !channelReady || body.trim().length < 5 || !testPhone.trim()}
-            className={buttonStyles("outline", "md")}
-          >
-            Send test
-          </button>
-        </div>
-      </Card>
+        </Card>
+      ) : null}
 
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="success">{info}</Notice> : null}
 
       <div>
-        <button
-          type="button"
-          onClick={checkAudience}
-          disabled={busy || body.trim().length < 5 || !channelReady}
-          className={buttonStyles("primary", "lg")}
-        >
+        <button type="button" onClick={checkAudience} disabled={busy || body.trim().length < 5} className={buttonStyles("primary", "lg")}>
           {busy ? "Checking…" : "Preview and check"}
         </button>
-        <p className="mt-2 text-xs text-muted">Nothing is sent to your clients until you confirm on the next screen.</p>
+        <p className="mt-2 text-xs text-muted">Nothing goes to your clients until you confirm on the next screen.</p>
       </div>
     </div>
   );

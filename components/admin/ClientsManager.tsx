@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { adminFetch } from "@/components/admin/api";
 import { Card, Notice, inputCls, labelCls } from "@/components/admin/ui";
 import { buttonStyles } from "@/components/shared/Button";
-import { formatPhone } from "@/lib/phone";
+import { chatLink, formatPhone } from "@/lib/phone";
+import { displayName } from "@/lib/personalise";
 
 export interface Client {
   id: string;
@@ -74,12 +75,21 @@ export function ClientsManager() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink">Clients</h1>
-        <p className="mt-1 text-sm text-muted">
-          {clients ? `${clients.length} saved, ${activeCount} you can message.` : "Loading…"} Clients who opted out are
-          never messaged.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-ink">Clients</h1>
+          <p className="mt-1 text-sm text-muted">
+            {clients ? `${clients.length} saved, ${activeCount} you can message.` : "Loading…"} Clients who opted out are
+            never messaged.
+          </p>
+        </div>
+        {clients && clients.length > 0 ? (
+          // A file download from an API route, so a plain link (not client-side navigation) is correct.
+          // eslint-disable-next-line @next/next/no-html-link-for-pages
+          <a href="/api/admin/clients/export" download className={buttonStyles("outline", "md")}>
+            Export to CSV
+          </a>
+        ) : null}
       </div>
 
       {error ? <Notice kind="error">{error}</Notice> : null}
@@ -332,6 +342,7 @@ function ClientRow({
   const [preferred, setPreferred] = useState(client.preferred_name ?? "");
   const [phone, setPhone] = useState(client.phone);
   const [tags, setTags] = useState(client.tags.join(", "));
+  const [notes, setNotes] = useState(client.notes ?? "");
   const [busy, setBusy] = useState(false);
 
   async function patch(body: Record<string, unknown>) {
@@ -348,7 +359,7 @@ function ClientRow({
   }
 
   async function save() {
-    if (await patch({ name, preferred_name: preferred, phone, tags })) setEditing(false);
+    if (await patch({ name, preferred_name: preferred, phone, tags, notes })) setEditing(false);
   }
 
   async function remove() {
@@ -367,6 +378,15 @@ function ClientRow({
         <input aria-label="Call them" value={preferred} onChange={(e) => setPreferred(e.target.value)} className={inputCls} placeholder="Call them (optional)" />
         <input aria-label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="Phone" />
         <input aria-label="Groups" value={tags} onChange={(e) => setTags(e.target.value)} className={inputCls} placeholder="Groups, comma separated" />
+        <textarea
+          aria-label="Notes"
+          rows={2}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          maxLength={1000}
+          className={`${inputCls} sm:col-span-2`}
+          placeholder="Notes (sizes, last order, school name…)"
+        />
         <div className="flex gap-2 sm:col-span-2">
           <button type="button" disabled={busy} onClick={save} className={buttonStyles("dark", "md")}>
             Save
@@ -390,11 +410,21 @@ function ClientRow({
           {formatPhone(client.phone)}
           {client.tags.length > 0 ? ` · ${client.tags.join(", ")}` : ""}
         </p>
+        {client.notes ? <p className="mt-0.5 text-xs text-muted">{client.notes}</p> : null}
       </div>
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-1 text-sm">
         {client.opted_out ? (
           <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900">Opted out</span>
-        ) : null}
+        ) : (
+          <a
+            href={chatLink(client.phone, `Hi ${(displayName(client) || "there").split(" ")[0]}, `)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-green-600 px-3 py-1.5 font-medium text-white hover:bg-green-700"
+          >
+            WhatsApp
+          </a>
+        )}
         <button type="button" disabled={busy} onClick={() => setEditing(true)} className="rounded-full px-3 py-1.5 text-body hover:bg-sunken">
           Edit
         </button>

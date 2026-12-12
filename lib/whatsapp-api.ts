@@ -1,5 +1,10 @@
 import "server-only";
-import type { SendResult } from "@/lib/sms";
+
+export interface SendResult {
+  ok: boolean;
+  providerId?: string;
+  error?: string;
+}
 
 /**
  * WhatsApp through Meta's official WhatsApp Business (Cloud) API.

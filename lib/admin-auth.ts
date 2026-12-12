@@ -2,7 +2,7 @@
  * Single-owner admin login.
  *
  * The owner signs in with ADMIN_PASSWORD. The server then sets a signed,
- * HttpOnly cookie that expires after 12 hours. The cookie holds only an expiry
+ * HttpOnly cookie that lasts 30 days on that device. The cookie holds only an expiry
  * time and an HMAC signature made with ADMIN_SESSION_SECRET, so it can't be
  * forged or extended without the secret. Uses Web Crypto so it runs in both the
  * proxy and route handlers.
@@ -11,7 +11,7 @@
  */
 
 export const SESSION_COOKIE = "tc_admin";
-export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 12;
+export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
 const encoder = new TextEncoder();
 

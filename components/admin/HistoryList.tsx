@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { adminFetch, runCampaign } from "@/components/admin/api";
 import { Card, Notice, ProgressBar } from "@/components/admin/ui";
@@ -9,7 +10,7 @@ import { formatPhone } from "@/lib/phone";
 interface Campaign {
   id: string;
   name: string;
-  channel: "sms" | "whatsapp";
+  mode: "manual" | "api";
   body: string;
   tag: string | null;
   created_at: string;
@@ -18,6 +19,7 @@ interface Campaign {
   sending: number;
   sent: number;
   failed: number;
+  skipped: number;
 }
 
 interface Failure {
@@ -56,11 +58,15 @@ export function HistoryList() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-ink">History</h1>
-        <p className="mt-1 text-sm text-muted">Every message you have sent, with what happened to each one.</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-ink">History</h1>
+          <p className="mt-1 text-sm text-muted">Every offer you have sent, and who got it.</p>
+        </div>
+        <Link href="/admin/send" className={buttonStyles("primary", "md")}>Send an offer</Link>
       </div>
       {error ? <Notice kind="error">{error}</Notice> : null}
+      {campaigns === null && !error ? <p className="text-sm text-muted">Loading…</p> : null}
       {campaigns && campaigns.length === 0 ? <p className="text-sm text-muted">Nothing sent yet.</p> : null}
       {campaigns?.map((c) => (
         <CampaignCard key={c.id} campaign={c} onChanged={() => void load()} />
@@ -96,7 +102,6 @@ function CampaignCard({ campaign: c, onChanged }: { campaign: Campaign; onChange
     if (!res.ok) return setMessage(res.message);
     if (res.data.requeued === 0) return setMessage("Nothing to retry.");
     setFailures(null);
-    onChanged();
     await sendWaiting();
   }
 
@@ -107,7 +112,14 @@ function CampaignCard({ campaign: c, onChanged }: { campaign: Campaign; onChange
     else setMessage(res.message);
   }
 
-  const done = c.sent + c.failed + (live ? live.sent + live.failed : 0);
+  async function remove() {
+    if (!window.confirm(`Delete “${c.name}” from your history? Your clients are not affected.`)) return;
+    const res = await adminFetch(`/api/admin/campaigns/${c.id}`, { method: "DELETE" });
+    if (!res.ok) return setMessage(res.message);
+    onChanged();
+  }
+
+  const done = c.sent + c.failed + c.skipped + (live ? live.sent + live.failed : 0);
 
   return (
     <Card>
@@ -115,12 +127,13 @@ function CampaignCard({ campaign: c, onChanged }: { campaign: Campaign; onChange
         <div>
           <h2 className="text-base font-semibold text-ink">{c.name}</h2>
           <p className="text-xs text-muted">
-            {c.channel === "sms" ? "SMS" : "WhatsApp"} · {date}
+            {c.mode === "manual" ? "One by one from your phone" : "Automatic"} · {date}
             {c.tag ? ` · group “${c.tag}”` : " · all clients"}
           </p>
         </div>
         <p className="text-sm text-body">
-          <strong>{c.sent + (live?.sent ?? 0)}</strong> sent
+          <strong>{c.sent + (live?.sent ?? 0)}</strong> of {c.total} sent
+          {c.skipped > 0 ? <span className="text-muted"> · {c.skipped} skipped</span> : null}
           {c.failed > 0 ? <span className="text-red-700"> · {c.failed} failed</span> : null}
           {waiting > 0 && !running ? <span className="text-amber-800"> · {waiting} waiting</span> : null}
         </p>
@@ -137,29 +150,34 @@ function CampaignCard({ campaign: c, onChanged }: { campaign: Campaign; onChange
         </div>
       ) : (
         <div className="mt-3 flex flex-wrap gap-2">
-          {waiting > 0 ? (
-            <button type="button" onClick={sendWaiting} className={buttonStyles("primary", "md")}>
-              Send the {waiting} waiting
-            </button>
-          ) : null}
-          {c.failed > 0 ? (
+          {c.mode === "manual" ? (
+            <Link href={`/admin/offer?id=${c.id}`} className={buttonStyles(waiting > 0 ? "primary" : "outline", "md")}>
+              {waiting > 0 ? `Continue (${waiting} left)` : "See who got it"}
+            </Link>
+          ) : (
             <>
-              <button type="button" onClick={retryFailed} className={buttonStyles("dark", "md")}>
-                Retry failed
-              </button>
-              <button type="button" onClick={toggleFailures} className={buttonStyles("outline", "md")}>
-                {failures ? "Hide failures" : "Why did they fail?"}
-              </button>
+              {waiting > 0 ? (
+                <button type="button" onClick={sendWaiting} className={buttonStyles("primary", "md")}>
+                  Send the {waiting} waiting
+                </button>
+              ) : null}
+              {c.failed > 0 ? (
+                <>
+                  <button type="button" onClick={retryFailed} className={buttonStyles("dark", "md")}>Retry failed</button>
+                  <button type="button" onClick={toggleFailures} className={buttonStyles("outline", "md")}>
+                    {failures ? "Hide failures" : "Why did they fail?"}
+                  </button>
+                </>
+              ) : null}
             </>
-          ) : null}
+          )}
+          <button type="button" onClick={remove} className="ml-auto rounded-full px-3 py-1.5 text-sm text-red-700 hover:bg-red-50">
+            Delete
+          </button>
         </div>
       )}
 
-      {message ? (
-        <div className="mt-3">
-          <Notice kind="error">{message}</Notice>
-        </div>
-      ) : null}
+      {message ? <div className="mt-3"><Notice kind="error">{message}</Notice></div> : null}
 
       {failures ? (
         <ul className="mt-3 divide-y divide-line text-sm">

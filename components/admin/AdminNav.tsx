@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/admin", label: "Overview" },
+  { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/clients", label: "Clients" },
-  { href: "/admin/send", label: "Send a message" },
+  { href: "/admin/send", label: "Send an offer" },
+  { href: "/admin/messages", label: "Saved messages" },
   { href: "/admin/history", label: "History" },
 ];
 
@@ -21,18 +23,21 @@ export function AdminNav() {
   }
 
   return (
-    <header className="border-b border-line bg-surface">
-      <nav aria-label="Admin" className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-1 gap-y-2 px-4 py-3 sm:px-6">
-        <span className="mr-3 text-sm font-semibold text-ink">Threadcore admin</span>
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+      <nav aria-label="Admin" className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 py-3 sm:px-6">
+        <span className="mr-3 shrink-0 text-sm font-semibold text-ink">Threadcore admin</span>
         {links.map((link) => {
-          const active = link.href === "/admin" ? pathname === "/admin" : pathname.startsWith(link.href);
+          const active =
+            link.href === "/admin"
+              ? pathname === "/admin"
+              : pathname.startsWith(link.href) || (link.href === "/admin/send" && pathname.startsWith("/admin/offer"));
           return (
             <Link
               key={link.href}
               href={link.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                "shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                 active ? "bg-ink text-white" : "text-body hover:bg-sunken",
               )}
             >
@@ -40,7 +45,10 @@ export function AdminNav() {
             </Link>
           );
         })}
-        <button type="button" onClick={signOut} className="ml-auto rounded-full px-3.5 py-1.5 text-sm text-muted hover:bg-sunken">
+        <Link href="/" className="ml-auto shrink-0 rounded-full px-3.5 py-1.5 text-sm text-muted hover:bg-sunken">
+          View website
+        </Link>
+        <button type="button" onClick={signOut} className="shrink-0 rounded-full px-3.5 py-1.5 text-sm text-muted hover:bg-sunken">
           Sign out
         </button>
       </nav>

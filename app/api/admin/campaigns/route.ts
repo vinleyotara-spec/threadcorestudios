@@ -1,6 +1,5 @@
 import { adminGuard, fail, ok, readJson, str } from "@/lib/admin-api";
 import { displayName, NAME_FALLBACK, renderMessage, unknownPlaceholders } from "@/lib/personalise";
-import { isSmsConfigured } from "@/lib/sms";
 import { isWhatsAppConfigured } from "@/lib/whatsapp-api";
 
 const PAGE = 1000;
@@ -14,14 +13,14 @@ interface Recipient {
   phone: string;
 }
 
-/** Recent campaigns with their delivery counts. */
+/** Recent offers with their counts. */
 export async function GET(request: Request) {
   const guard = await adminGuard(request);
   if (guard.response) return guard.response;
 
   const { data: campaigns, error } = await guard.db
     .from("campaigns")
-    .select("id, name, channel, body, tag, created_at")
+    .select("id, name, mode, body, tag, created_at")
     .order("created_at", { ascending: false })
     .limit(50);
   if (error) {
@@ -34,24 +33,26 @@ export async function GET(request: Request) {
     const { data } = await guard.db.from("campaign_stats").select("*").in("campaign_id", ids);
     for (const row of data ?? []) stats.set(row.campaign_id, row);
   }
+  const n = (id: string, key: string) => Number(stats.get(id)?.[key] ?? 0);
   return ok({
     campaigns: (campaigns ?? []).map((c) => ({
       ...c,
-      total: Number(stats.get(c.id)?.total ?? 0),
-      queued: Number(stats.get(c.id)?.queued ?? 0),
-      sending: Number(stats.get(c.id)?.sending ?? 0),
-      sent: Number(stats.get(c.id)?.sent ?? 0),
-      failed: Number(stats.get(c.id)?.failed ?? 0),
+      total: n(c.id, "total"),
+      queued: n(c.id, "queued"),
+      sending: n(c.id, "sending"),
+      sent: n(c.id, "sent"),
+      failed: n(c.id, "failed"),
+      skipped: n(c.id, "skipped"),
     })),
   });
 }
 
 /**
- * Two modes:
- *  - preview: true  -> counts the audience and shows sample messages. Creates nothing.
- *  - otherwise      -> creates the campaign and queues one personalised message per
- *                      client. Nothing is sent until /campaigns/[id]/send is called.
- * Clients who opted out are always skipped.
+ * Two steps:
+ *  - preview: true -> counts who will get it and shows sample messages. Creates nothing.
+ *  - otherwise     -> creates the offer and lines up one personalised message per client.
+ *                     Nothing goes out until you send them (one by one, or automatically).
+ * Clients who opted out are always left out.
  */
 export async function POST(request: Request) {
   const guard = await adminGuard(request);
@@ -60,35 +61,28 @@ export async function POST(request: Request) {
   const body = await readJson(request, 16 * 1024);
   if (!body) return fail("bad_request", "That request couldn't be read.");
 
-  const channel = body.channel === "sms" || body.channel === "whatsapp" ? body.channel : null;
+  const mode = body.mode === "api" ? "api" : "manual";
   const template = str(body.body, 1000);
   const tag = str(body.tag, 40);
-  const name = str(body.name, 120) || `${channel === "sms" ? "SMS" : "WhatsApp"} ${new Date().toISOString().slice(0, 10)}`;
+  const name = str(body.name, 120) || `Offer ${new Date().toISOString().slice(0, 10)}`;
   const preview = body.preview === true;
 
-  if (!channel) return fail("validation", "Choose SMS or WhatsApp.", 422);
   if (template.length < 5) return fail("validation", "Write your message first.", 422);
   const bad = unknownPlaceholders(template);
   if (bad.length > 0) {
     return fail("validation", `These look like typos: ${bad.join(" ")}. Only {name} and {first_name} are filled in.`, 422);
   }
-  if (!preview) {
-    if (channel === "sms" && !isSmsConfigured()) {
-      return fail("not_configured", "SMS isn't connected yet (Africa's Talking keys are missing).", 503);
-    }
-    if (channel === "whatsapp" && !isWhatsAppConfigured()) {
-      return fail("not_configured", "WhatsApp isn't connected yet (Meta keys or template name are missing).", 503);
-    }
+  if (!preview && mode === "api" && !isWhatsAppConfigured()) {
+    return fail("not_configured", "Automatic WhatsApp isn't connected yet. Choose “One by one from my phone”.", 503);
   }
 
-  // Audience: everyone who hasn't opted out, optionally only one tag.
   const audience: Recipient[] = [];
   for (let from = 0; from < MAX_AUDIENCE; from += PAGE) {
     let query = guard.db
       .from("clients")
       .select("id, name, preferred_name, phone")
       .eq("opted_out", false)
-      .order("created_at", { ascending: true })
+      .order("name", { ascending: true })
       .range(from, from + PAGE - 1);
     if (tag) query = query.contains("tags", [tag]);
     const { data, error } = await query;
@@ -100,7 +94,7 @@ export async function POST(request: Request) {
     if (!data || data.length < PAGE) break;
   }
   if (audience.length === 0) {
-    return fail("validation", tag ? `Nobody is tagged "${tag}" (or they have all opted out).` : "You have no clients to message yet.", 422);
+    return fail("validation", tag ? `Nobody is in the “${tag}” group (or they have all opted out).` : "You have no clients to message yet.", 422);
   }
 
   if (preview) {
@@ -116,12 +110,12 @@ export async function POST(request: Request) {
 
   const { data: campaign, error: campaignError } = await guard.db
     .from("campaigns")
-    .insert({ name, channel, body: template, tag: tag || null })
+    .insert({ name, mode, body: template, tag: tag || null })
     .select("id")
     .single();
   if (campaignError || !campaign) {
     console.error("[admin/campaigns] create failed:", campaignError?.message);
-    return fail("db_error", "Couldn't create the campaign.", 500);
+    return fail("db_error", "Couldn't create the offer.", 500);
   }
 
   for (let i = 0; i < audience.length; i += INSERT_CHUNK) {
@@ -129,7 +123,6 @@ export async function POST(request: Request) {
       campaign_id: campaign.id,
       client_id: c.id,
       phone: c.phone,
-      channel,
       rendered: renderMessage(template, c),
       status: "queued",
     }));
@@ -137,9 +130,9 @@ export async function POST(request: Request) {
     if (error) {
       console.error("[admin/campaigns] queue failed:", error.message);
       await guard.db.from("campaigns").delete().eq("id", campaign.id); // cascades to queued rows
-      return fail("db_error", "Couldn't queue the messages. Nothing was sent.", 500);
+      return fail("db_error", "Couldn't line up the messages. Nothing was sent.", 500);
     }
   }
 
-  return ok({ id: campaign.id, count: audience.length });
+  return ok({ id: campaign.id, count: audience.length, mode });
 }

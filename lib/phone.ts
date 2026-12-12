@@ -2,7 +2,7 @@
  * Phone number clean-up for the client list.
  *
  * Numbers are stored as digits only in international format with no "+",
- * e.g. 254712345678. That is the form WhatsApp wants; SMS adds the "+".
+ * e.g. 254712345678. That is the form WhatsApp wants.
  */
 
 /**
@@ -32,6 +32,14 @@ export function normalisePhone(input: string): string | null {
   }
   // Explicit international number from another country.
   return /^[1-9]\d{7,14}$/.test(digits) ? digits : null;
+}
+
+/**
+ * Click-to-chat link that opens WhatsApp (phone app or WhatsApp Web) to this
+ * number with the message already typed. You still press send yourself.
+ */
+export function chatLink(phoneDigits: string, message?: string): string {
+  return `https://wa.me/${phoneDigits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
 /** Display form, e.g. +254 712 345 678. */

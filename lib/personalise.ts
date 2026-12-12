@@ -32,12 +32,3 @@ export function unknownPlaceholders(template: string): string[] {
   const found = template.match(/\{[^{}]*\}/g) ?? [];
   return [...new Set(found.filter((p) => !/^\{\s*(first[_ ]?name|name)\s*\}$/i.test(p)))];
 }
-
-/** SMS segments: 160 characters for plain text, 70 when any non-GSM character is used. */
-export function smsSegments(text: string): { length: number; segments: number } {
-  const unicode = /[^\x20-\x7E\n£¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ¤¡ÄÖÑÜ§¿äöñüà]/.test(text);
-  const length = [...text].length;
-  const single = unicode ? 70 : 160;
-  const multi = unicode ? 67 : 153;
-  return { length, segments: length <= single ? 1 : Math.ceil(length / multi) };
-}
