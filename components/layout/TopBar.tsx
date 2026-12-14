@@ -3,7 +3,7 @@ import { Container } from "@/components/shared/Container";
 import { emailHref, mapsHref, phoneHref, siteConfig } from "@/lib/config";
 import { whatsappMessages, whatsappUrl } from "@/lib/whatsapp";
 
-/** Slim navy strip above the header: opening hours on the left, ways to reach the studio on the right. */
+/** Slim black strip above the header: opening hours on the left, ways to reach the studio on the right. */
 export function TopBar() {
   const { contact, social } = siteConfig;
   const external = { target: "_blank", rel: "noopener noreferrer" };

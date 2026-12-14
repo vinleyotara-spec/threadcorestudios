@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Threadcore Studios lockup: the mark, the one-word "Threadcore" wordmark (Poppins
- * ExtraBold, as in the logo) and a small orange "STUDIOS". The text comes from
+ * ExtraBold, as in the logo) and a small gold "STUDIOS". The text comes from
  * siteConfig.name, so a rename in lib/config.ts flows through.
  * The outlined vector logo files for print are in /public/brand.
  */
@@ -36,10 +36,10 @@ export function Logo({
           {word}
         </span>
         {descriptor && (
-          <span className="font-logo mt-1.5 flex items-center gap-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.5em] text-orange">
-            <span aria-hidden="true" className="h-px flex-1 bg-orange" />
+          <span className="font-logo mt-1.5 flex items-center gap-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.5em] text-gold">
+            <span aria-hidden="true" className="h-px flex-1 bg-gold" />
             {descriptor}
-            <span aria-hidden="true" className="h-px flex-1 bg-orange" />
+            <span aria-hidden="true" className="h-px flex-1 bg-gold" />
           </span>
         )}
       </span>

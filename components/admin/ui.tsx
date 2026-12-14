@@ -44,7 +44,7 @@ export function ProgressBar({ done, total }: { done: number; total: number }) {
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className="h-full rounded-full bg-orange transition-all duration-300" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-full bg-gold transition-all duration-300" style={{ width: `${pct}%` }} />
     </div>
   );
 }

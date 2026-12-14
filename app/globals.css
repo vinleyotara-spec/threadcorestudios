@@ -4,37 +4,37 @@
  * BRAND TOKENS
  * ------------
  * Change the site's colours here. Everything uses these variables.
- * The palette comes from the Threadcore logo: NAVY (--ink) and ORANGE.
+ * The palette comes from the Threadcore logo: BLACK (--ink) and GOLD.
  *
- * Orange comes in two strengths because a bright orange is too pale for small
+ * Gold comes in two strengths because a bright gold is too pale for small
  * text on a light page:
- *   --brand-orange  the logo orange. Buttons, icons, decoration, and on dark backgrounds.
- *   --brand-accent  a deeper orange that passes WCAG AA (4.5:1) for small text on --canvas.
- * Buttons are navy with white text; orange is kept for small accents. Re-check contrast if you change these.
+ *   --brand-gold  the logo gold. Buttons, icons, decoration, and on dark backgrounds.
+ *   --brand-accent  a deeper gold that passes WCAG AA (4.5:1) for small text on --canvas.
+ * Buttons are black with white text; gold is kept for small accents. Re-check contrast if you change these.
  */
 :root {
-  --brand-orange: #fc7e18;
-  --brand-orange-hover: #ff9640;
-  --brand-accent: #b04f08;
-  --brand-accent-strong: #8f3f05;
-  --brand-accent-soft: #fdecdb;
+  --brand-gold: #cc9c2e;
+  --brand-gold-hover: #dcb04a;
+  --brand-accent: #805f0e;
+  --brand-accent-strong: #664b08;
+  --brand-accent-soft: #f7eed6;
 
   --canvas: #ffffff; /* page background */
   --surface: #ffffff; /* cards, form fields */
-  --sunken: #eff1f4; /* alternate sections */
-  --ink: #0a2459; /* logo navy: headings, dark sections */
-  --body: #2c3a5c; /* body text */
-  --ink-hover: #16377c;
-  --link: #1d4fa3; /* text links */
-  --muted: #566074; /* secondary text */
-  --line: #dde1e9; /* borders, dividers */
+  --sunken: #f5f3ee; /* alternate sections */
+  --ink: #141414; /* logo black: headings, dark sections */
+  --body: #33312c; /* body text */
+  --ink-hover: #353330;
+  --link: #7a5a0c; /* text links */
+  --muted: #5f5b52; /* secondary text */
+  --line: #e0dcd2; /* borders, dividers */
 
   --radius: 2px;
 }
 
 @theme inline {
-  --color-orange: var(--brand-orange);
-  --color-orange-hover: var(--brand-orange-hover);
+  --color-gold: var(--brand-gold);
+  --color-gold-hover: var(--brand-gold-hover);
   --color-accent: var(--brand-accent);
   --color-accent-strong: var(--brand-accent-strong);
   --color-accent-soft: var(--brand-accent-soft);
@@ -69,7 +69,7 @@ body {
 }
 
 ::selection {
-  background: var(--brand-orange);
+  background: var(--brand-gold);
   color: var(--ink);
 }
 

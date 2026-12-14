@@ -20,7 +20,7 @@ export default function AboutPage() {
     <>
       <PageHeader eyebrow="About us" title="A creative studio for making your mark" description={about.intro}>
         <p className="inline-flex items-center gap-2 rounded-brand border border-line bg-surface px-4 py-2 text-sm font-medium text-ink">
-          <span aria-hidden="true" className="size-2 rounded-full bg-orange" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-gold" />
           Operating in Nairobi since {siteConfig.established.label}
         </p>
       </PageHeader>
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <p className="mt-4 font-display text-xl leading-relaxed text-ink">{about.mission}</p>
           </div>
           <div className="reveal rounded-brand bg-ink p-8 sm:p-10">
-            <p className="text-sm font-semibold text-orange">Vision</p>
+            <p className="text-sm font-semibold text-gold">Vision</p>
             <p className="mt-4 font-display text-xl leading-relaxed text-white">{about.vision}</p>
           </div>
         </Container>

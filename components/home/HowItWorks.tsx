@@ -3,7 +3,7 @@ import { Container } from "@/components/shared/Container";
 import { siteConfig } from "@/lib/config";
 import { howItWorks } from "@/lib/content";
 
-/** Navy band: the five steps of an order, in columns. Used on the homepage and the Services page. */
+/** Black band: the five steps of an order, in columns. Used on the homepage and the Services page. */
 export function HowItWorks() {
   return (
     <section aria-labelledby="how-heading" className="bg-ink py-9 text-white sm:py-10">

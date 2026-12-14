@@ -39,9 +39,9 @@ for name in ["threadcore-logo", "threadcore-logo-reversed", "threadcore-logo-ful
     shot(f'<html><body style="margin:0;background:transparent"><img src="file://{svg}" width="{w}" height="{h}" style="display:block"></body></html>',
          BRAND / f"{name}.png", w, h)
 
-# Profile picture (WhatsApp / Instagram / Facebook crop this to a circle): navy square, reversed mark centred.
+# Profile picture (WhatsApp / Instagram / Facebook crop this to a circle): black square, reversed mark centred.
 mark = BRAND / "threadcore-mark-reversed.svg"
-shot(f'<html><body style="margin:0;background:#0a2459;width:512px;height:512px;display:flex;align-items:center;justify-content:center">'
+shot(f'<html><body style="margin:0;background:#141414;width:512px;height:512px;display:flex;align-items:center;justify-content:center">'
      f'<img src="file://{mark}" width="330"></body></html>', BRAND / "threadcore-profile.png", 512, 512, transparent=False)
 
 # Apple touch icon (180x180) from the profile picture

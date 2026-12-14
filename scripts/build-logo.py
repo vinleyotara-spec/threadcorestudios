@@ -2,8 +2,8 @@
 """
 Builds the Threadcore Studios logo files as clean vectors.
 
-The mark was redrawn as geometry from the supplied artwork: a slanted navy T,
-a white-outlined needle, and an orange thread loop. Text is converted to
+The mark was redrawn as geometry from the supplied artwork: a slanted black T,
+a white-outlined needle, and a gold thread loop. Text is converted to
 outlines (Poppins ExtraBold / SemiBold, SIL Open Font License) so the SVGs
 need no fonts installed and can go straight to printers and embroidery
 digitisers.
@@ -29,8 +29,8 @@ FONTS = ROOT / "scripts" / ".fonts"
 BRAND.mkdir(parents=True, exist_ok=True)
 FONTS.mkdir(parents=True, exist_ok=True)
 
-NAVY = "#0a2459"
-ORANGE = "#fc7e18"
+BLACK = "#141414"
+GOLD = "#cc9c2e"
 WHITE = "#ffffff"
 
 # ---------------------------------------------------------------------------
@@ -154,7 +154,7 @@ MARK_VB = (12, 15, 510, 510)  # tight crop around the mark inside the 560x540 sp
 HALO = 9  # the white gap where the thread and needle cross the T
 
 
-def mark_svg_body(uid, t=NAVY, orange=ORANGE, line=NAVY, halo=HALO):
+def mark_svg_body(uid, t=BLACK, gold=GOLD, line=BLACK, halo=HALO):
     """Mark drawn with true knock-outs (masks), so it works on any background."""
     full = 'maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="560"'
     return (
@@ -166,7 +166,7 @@ def mark_svg_body(uid, t=NAVY, orange=ORANGE, line=NAVY, halo=HALO):
         f'<path d="{NEEDLE}" fill="#000" stroke="#000" stroke-width="{halo * 2}" stroke-linejoin="round"/></mask>'
         f'</defs>'
         f'<path d="{T_PATH}" fill="{t}" mask="url(#{uid}t)"/>'
-        f'<path d="{SWOOSH}" fill="{orange}" mask="url(#{uid}s)"/>'
+        f'<path d="{SWOOSH}" fill="{gold}" mask="url(#{uid}s)"/>'
         f'<path d="{NEEDLE}" fill="none" stroke="{line}" stroke-width="5" stroke-linejoin="round"/>'
         f'<path d="{EYE}" fill="none" stroke="{line}" stroke-width="4.5" stroke-linejoin="round"/>'
     )
@@ -181,7 +181,7 @@ def mark_standalone(uid="m", **kw):
 # ---------------------------------------------------------------------------
 # Lockups
 # ---------------------------------------------------------------------------
-def lockup(variant="primary", t=NAVY, orange=ORANGE, text=NAVY, line=NAVY, uid="l"):
+def lockup(variant="primary", t=BLACK, gold=GOLD, text=BLACK, line=BLACK, uid="l"):
     """variant: 'primary' (mark + name + STUDIOS) or 'full' (adds tagline and services)."""
     word, word_w, _ = text_path(font("ExtraBold"), "Threadcore", 196, tracking=-0.025)
     studios, studios_w, studios_cap = text_path(font("SemiBold"), "STUDIOS", 74, tracking=0.5)
@@ -194,11 +194,11 @@ def lockup(variant="primary", t=NAVY, orange=ORANGE, text=NAVY, line=NAVY, uid="
     gap = 36
     ly = studios_base - studios_cap / 2
     parts = [
-        f'<g transform="translate({-mx} {-my})">{mark_svg_body(uid, t=t, orange=orange, line=line)}</g>',
+        f'<g transform="translate({-mx} {-my})">{mark_svg_body(uid, t=t, gold=gold, line=line)}</g>',
         f'<path transform="translate({x0:.1f} {base})" d="{word}" fill="{text}"/>',
-        f'<path transform="translate({sx:.1f} {studios_base:.1f})" d="{studios}" fill="{orange}"/>',
-        f'<rect x="{x0:.1f}" y="{ly - 2.5:.1f}" width="{sx - gap - x0:.1f}" height="5" fill="{orange}"/>',
-        f'<rect x="{sx + studios_w + gap:.1f}" y="{ly - 2.5:.1f}" width="{x0 + word_w - (sx + studios_w + gap):.1f}" height="5" fill="{orange}"/>',
+        f'<path transform="translate({sx:.1f} {studios_base:.1f})" d="{studios}" fill="{gold}"/>',
+        f'<rect x="{x0:.1f}" y="{ly - 2.5:.1f}" width="{sx - gap - x0:.1f}" height="5" fill="{gold}"/>',
+        f'<rect x="{sx + studios_w + gap:.1f}" y="{ly - 2.5:.1f}" width="{x0 + word_w - (sx + studios_w + gap):.1f}" height="5" fill="{gold}"/>',
     ]
     height = max(mh, studios_base + 12)
     width = x0 + word_w
@@ -217,13 +217,13 @@ def lockup(variant="primary", t=NAVY, orange=ORANGE, text=NAVY, line=NAVY, uid="
         cx = (width - total) / 2
         parts += [
             f'<path transform="translate({tx:.1f} {tag_base:.1f})" d="{tag}" fill="{text}"/>',
-            f'<path d="{under}" fill="{orange}"/>',
+            f'<path d="{under}" fill="{gold}"/>',
         ]
         for i, (d, w, cap) in enumerate(shaped):
             parts.append(f'<path transform="translate({cx:.1f} {svc_base:.1f})" d="{d}" fill="{text}"/>')
             cx += w
             if i < len(shaped) - 1:
-                parts.append(f'<rect x="{cx + sep_gap:.1f}" y="{svc_base - cap - 4:.1f}" width="5" height="{cap + 8:.1f}" fill="{orange}"/>')
+                parts.append(f'<rect x="{cx + sep_gap:.1f}" y="{svc_base - cap - 4:.1f}" width="5" height="{cap + 8:.1f}" fill="{gold}"/>')
                 cx += 2 * sep_gap + 5
         height = svc_base + 24
     pad = 20
@@ -236,17 +236,17 @@ def lockup(variant="primary", t=NAVY, orange=ORANGE, text=NAVY, line=NAVY, uid="
 # Simplified icon for very small sizes (favicon, app icon)
 # ---------------------------------------------------------------------------
 def icon_svg():
-    # A chunkier T + thread loop on a navy badge. The needle is dropped: it cannot be read at 16 px.
+    # A chunkier T + thread loop on a black badge. The needle is dropped: it cannot be read at 16 px.
     t_big = [(60, 70), (452, 70), (430, 166), (326, 166), (326, 430), (200, 520), (206, 166), (44, 166)]
     tp = "M" + "L".join(f"{x} {y}" for x, y in t_big) + "Z"
     widths = [w * 1.45 for w in SWOOSH_WIDTH]
     sw = ribbon(SWOOSH_CENTER, widths)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-            f'<rect width="100" height="100" rx="22" fill="{NAVY}"/>'
+            f'<rect width="100" height="100" rx="22" fill="{BLACK}"/>'
             f'<g transform="translate(12 12) scale(.152)">'
             f'<defs><mask id="i" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="560"><rect width="560" height="560" fill="#fff"/>'
             f'<path d="{sw}" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"/></mask></defs>'
-            f'<path d="{tp}" fill="{WHITE}" mask="url(#i)"/><path d="{sw}" fill="{ORANGE}"/></g></svg>\n')
+            f'<path d="{tp}" fill="{WHITE}" mask="url(#i)"/><path d="{sw}" fill="{GOLD}"/></g></svg>\n')
 
 
 def write(name, content):
@@ -258,14 +258,14 @@ def write(name, content):
 # ---------------------------------------------------------------------------
 write("threadcore-mark.svg", mark_standalone("a"))
 write("threadcore-mark-reversed.svg", mark_standalone("b", t=WHITE, line=WHITE))
-write("threadcore-mark-navy.svg", mark_standalone("c", orange=NAVY))
-write("threadcore-mark-white.svg", mark_standalone("d", t=WHITE, orange=WHITE, line=WHITE))
+write("threadcore-mark-black.svg", mark_standalone("c", gold=BLACK))
+write("threadcore-mark-white.svg", mark_standalone("d", t=WHITE, gold=WHITE, line=WHITE))
 write("threadcore-logo.svg", lockup("primary", uid="e"))
 write("threadcore-logo-full.svg", lockup("full", uid="f"))
 write("threadcore-logo-reversed.svg", lockup("primary", t=WHITE, text=WHITE, line=WHITE, uid="g"))
 write("threadcore-logo-full-reversed.svg", lockup("full", t=WHITE, text=WHITE, line=WHITE, uid="h"))
-write("threadcore-logo-navy.svg", lockup("primary", orange=NAVY, uid="i"))
-write("threadcore-logo-white.svg", lockup("primary", t=WHITE, orange=WHITE, text=WHITE, line=WHITE, uid="j"))
+write("threadcore-logo-black.svg", lockup("primary", gold=BLACK, uid="i"))
+write("threadcore-logo-white.svg", lockup("primary", t=WHITE, gold=WHITE, text=WHITE, line=WHITE, uid="j"))
 (ROOT / "app" / "icon.svg").write_text(icon_svg())
 
 (ROOT / "lib" / "logo-geometry.ts").write_text(f'''// GENERATED by scripts/build-logo.py. Do not edit by hand.

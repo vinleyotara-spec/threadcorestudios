@@ -10,7 +10,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-white hover:bg-ink-hover",
-  /** For navy bands. */
+  /** For black bands. */
   light: "bg-white text-ink hover:bg-sunken focus-visible:outline-white",
   dark: "bg-ink text-white hover:bg-ink-hover",
   outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white",
