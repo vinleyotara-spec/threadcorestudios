@@ -20,7 +20,7 @@ export function PortfolioCard({
     : "/quote";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-brand border border-line bg-surface transition-shadow duration-300 hover:shadow-xl hover:shadow-black/5">
+    <article className="group flex h-full flex-col overflow-hidden rounded-brand border border-line bg-surface transition-shadow duration-300 hover:shadow-md hover:shadow-black/10">
       <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
         <Image
           src={project.image}
@@ -32,7 +32,7 @@ export function PortfolioCard({
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
         {project.isSample && (
-          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink">
+          <span className="absolute left-3 top-3 rounded-brand bg-white/90 px-2.5 py-1 text-xs font-medium text-ink">
             Sample
           </span>
         )}
@@ -40,10 +40,10 @@ export function PortfolioCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+        <p className="text-sm font-semibold text-accent">
           {categoryLabel}
         </p>
-        <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-ink">
+        <h3 className="mt-2 font-display text-xl leading-tight text-ink">
           {project.title}
         </h3>
         <p className="mt-2 flex-1 leading-relaxed text-muted">{project.description}</p>
@@ -58,7 +58,7 @@ export function PortfolioCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask about ${project.title} on WhatsApp`}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-brand border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
           >
             <MessageCircle aria-hidden="true" className="size-5" />
           </a>

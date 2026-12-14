@@ -2,15 +2,17 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "dark" | "outline" | "outline-light" | "ghost";
+type Variant = "primary" | "light" | "dark" | "outline" | "outline-light" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-brand font-medium transition-colors duration-200 whitespace-nowrap focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-orange text-ink hover:bg-orange-hover",
-  dark: "bg-ink text-white hover:bg-black",
+  primary: "bg-ink text-white hover:bg-ink-hover",
+  /** For navy bands. */
+  light: "bg-white text-ink hover:bg-sunken focus-visible:outline-white",
+  dark: "bg-ink text-white hover:bg-ink-hover",
   outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white",
   "outline-light":
     "border border-white/35 text-white hover:border-white hover:bg-white hover:text-ink",
@@ -19,7 +21,7 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-sm",
-  lg: "h-13 px-7 text-base",
+  lg: "h-12 px-6 text-base",
 };
 
 export function buttonStyles(variant: Variant = "primary", size: Size = "md", className?: string) {

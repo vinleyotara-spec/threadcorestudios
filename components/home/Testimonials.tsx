@@ -6,9 +6,9 @@ import { testimonials } from "@/lib/testimonials";
 export function Testimonials({ standalone = false }: { standalone?: boolean }) {
   if (testimonials.length === 0) return null;
   return (
-    <section aria-labelledby="testimonials-heading" className={standalone ? "py-16 sm:py-24" : "py-20 sm:py-28"}>
+    <section aria-labelledby="testimonials-heading" className={standalone ? "py-12 sm:py-16" : "py-12 sm:py-16"}>
       <Container>
-        <SectionHeading eyebrow="In their words" title="What customers *say*" headingId="testimonials-heading" />
+        <SectionHeading title="What customers say" headingId="testimonials-heading" />
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
             <li key={`${t.company}-${t.name}`} className="reveal">

@@ -18,7 +18,7 @@ function FormSkeleton() {
   return (
     <div aria-hidden="true" className="space-y-5">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="h-14 animate-pulse rounded-xl bg-sunken" />
+        <div key={i} className="h-14 animate-pulse rounded-brand bg-sunken" />
       ))}
     </div>
   );
@@ -29,7 +29,7 @@ export default function QuotePage() {
     <>
       <PageHeader
         eyebrow="Request a quote"
-        title="Tell us what you'd like *made*"
+        title="Tell us what you'd like made"
         description="Fill in the details below and we will come back with a quotation. Not sure about something? Leave it out or tell us in the description."
       />
 
@@ -44,11 +44,11 @@ export default function QuotePage() {
 
           <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
             <div>
-              <h2 className="font-display text-2xl tracking-tight text-ink">What happens next</h2>
+              <h2 className="font-display text-xl text-ink">What happens next</h2>
               <ol className="mt-5 space-y-5">
                 {howItWorks.slice(1, 4).map((step, i) => (
                   <li key={step.title} className="flex gap-4">
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-medium text-white">
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-brand bg-ink text-sm font-medium text-white">
                       {i + 1}
                     </span>
                     <div>
@@ -61,7 +61,7 @@ export default function QuotePage() {
             </div>
 
             <div className="rounded-brand bg-sunken p-6">
-              <h2 className="font-display text-xl tracking-tight text-ink">Prefer WhatsApp?</h2>
+              <h2 className="font-display text-xl text-ink">Prefer WhatsApp?</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Send us your idea and any photos directly in chat.
               </p>

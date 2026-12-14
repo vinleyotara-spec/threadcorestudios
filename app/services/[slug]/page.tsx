@@ -82,7 +82,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="enter">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-sunken lg:aspect-square">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-brand bg-sunken lg:aspect-square">
               <Image
                 src={service.image}
                 alt={service.name}
@@ -104,16 +104,16 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           <div className="enter enter-1 lg:py-6">
             <div className="flex items-center gap-3">
               {category && (
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{category.name}</p>
+                <p className="text-sm font-semibold text-accent">{category.name}</p>
               )}
               <StatusBadge status={service.status} className="bg-sunken" />
             </div>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-ink sm:text-6xl">
+            <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
               {service.name}
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted">{service.description}</p>
 
-            <h2 className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-ink">
+            <h2 className="mt-10 text-base font-semibold text-ink">
               What to include in your request
             </h2>
             <ul className="mt-4 space-y-3">
@@ -167,9 +167,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       </Container>
 
       {related.length > 0 && (
-        <section className="border-t border-line bg-sunken py-16 sm:py-20">
+        <section className="border-t border-line bg-sunken py-12 sm:py-16">
           <Container>
-            <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-2xl text-ink">
               More in {category?.name ?? "this category"}
             </h2>
             <div className="mt-8">

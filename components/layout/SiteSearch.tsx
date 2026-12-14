@@ -53,7 +53,7 @@ export function SiteSearch() {
         onClick={() => dialogRef.current?.showModal()}
         aria-label="Search products and services"
         aria-haspopup="dialog"
-        className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink"
+        className="inline-flex size-11 items-center justify-center rounded-brand border border-line bg-surface text-ink transition-colors hover:border-ink"
       >
         <Search aria-hidden="true" className="size-5" />
       </button>
@@ -63,7 +63,7 @@ export function SiteSearch() {
         aria-label="Search"
         onClick={(e) => e.target === dialogRef.current && close()}
         onClose={() => setQuery("")} // reopen with an empty box
-        className="mx-auto mt-[8vh] w-[min(40rem,calc(100vw-2rem))] rounded-[22px] border border-line bg-surface p-0 text-body shadow-2xl backdrop:bg-ink/50"
+        className="mx-auto mt-[8vh] w-[min(40rem,calc(100vw-2rem))] rounded-brand border border-line bg-surface p-0 text-body shadow-2xl backdrop:bg-ink/50"
       >
         <form onSubmit={onSubmit} role="search" className="flex items-center gap-3 border-b border-line px-5 py-4">
           <Search aria-hidden="true" className="size-5 shrink-0 text-muted" />
@@ -87,7 +87,7 @@ export function SiteSearch() {
             placeholder="What would you like made?"
             className="w-full bg-transparent text-lg text-ink placeholder:text-muted/70 focus:outline-none"
           />
-          <button type="button" onClick={close} aria-label="Close search" className="rounded-full p-2 hover:bg-sunken">
+          <button type="button" onClick={close} aria-label="Close search" className="rounded-brand p-2 hover:bg-sunken">
             <X aria-hidden="true" className="size-5" />
           </button>
         </form>
@@ -95,11 +95,11 @@ export function SiteSearch() {
         <div className="max-h-[60vh] overflow-y-auto p-3">
           {query.trim() === "" ? (
             <div className="p-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Try</p>
+              <p className="text-sm font-semibold text-muted">Try</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {suggestions.map((s) => (
                   <li key={s}>
-                    <button type="button" onClick={() => setQuery(s)} className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink hover:border-ink">
+                    <button type="button" onClick={() => setQuery(s)} className="rounded-brand border border-line px-4 py-2 text-sm font-medium text-ink hover:border-ink">
                       {s}
                     </button>
                   </li>
@@ -110,8 +110,8 @@ export function SiteSearch() {
             <ul aria-label="Search results">
               {results.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/services/${r.slug}`} onClick={close} className="flex items-center gap-4 rounded-2xl p-3 hover:bg-sunken">
-                    <span className="relative block size-14 shrink-0 overflow-hidden rounded-xl bg-sunken">
+                  <Link href={`/services/${r.slug}`} onClick={close} className="flex items-center gap-4 rounded-brand p-3 hover:bg-sunken">
+                    <span className="relative block size-14 shrink-0 overflow-hidden rounded-brand bg-sunken">
                       <Image src={r.image} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                     <span>

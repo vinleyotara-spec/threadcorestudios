@@ -31,7 +31,7 @@ export function PortfolioGallery({
             aria-pressed={active === c.id}
             onClick={() => setActive(c.id)}
             className={cn(
-              "h-11 shrink-0 rounded-full border px-5 text-sm font-medium transition-colors",
+              "h-11 shrink-0 rounded-brand border px-5 text-sm font-medium transition-colors",
               active === c.id
                 ? "border-ink bg-ink text-white"
                 : "border-ink/20 bg-surface text-ink hover:border-ink",

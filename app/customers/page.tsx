@@ -18,7 +18,7 @@ export default function CustomersPage() {
     <>
       <PageHeader
         eyebrow="Customers"
-        title="Businesses we've *worked with*"
+        title="Businesses we've worked with"
         description="From local firms to well-known brands, these are some of the customers we have made embroidery, printing, branding and uniforms for."
       />
       {clients.length > 0 && (
@@ -35,7 +35,7 @@ export default function CustomersPage() {
         </section>
       )}
       <Testimonials standalone />
-      <CTASection title="Want to be our next *customer*?" />
+      <CTASection title="Want to be our next customer?" />
     </>
   );
 }

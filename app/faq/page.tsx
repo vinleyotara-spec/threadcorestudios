@@ -15,7 +15,7 @@ export default function FaqPage() {
     <>
       <PageHeader
         eyebrow="FAQ"
-        title="Frequently asked *questions*"
+        title="Frequently asked questions"
         description="Quick answers to what people ask most. Can't find yours? Message us on WhatsApp."
       />
       <FAQ />

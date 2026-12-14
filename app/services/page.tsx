@@ -49,7 +49,7 @@ export default async function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="What we can *make for you*"
+        title="What we can make for you"
         description="Choose a category to see what is available. Every job is quoted individually, so tell us what you need and we will come back with a quotation."
       />
       <section className="py-10 sm:py-16">
@@ -59,7 +59,7 @@ export default async function ServicesPage() {
       </section>
       <HowItWorks />
       <CTASection
-        title="Not sure what you *need*?"
+        title="Not sure what you need?"
         text="Describe your idea and we will recommend the best way to produce it."
       />
     </>

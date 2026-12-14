@@ -19,7 +19,7 @@ export default async function PortfolioPage() {
     <>
       <PageHeader
         eyebrow="Our work"
-        title="Projects we're *proud* of"
+        title="Projects we're proud of"
         description="Browse by category. See something you like? Request something similar and we will quote it for you."
       />
       <section className="py-10 sm:py-14">
@@ -32,7 +32,7 @@ export default async function PortfolioPage() {
           </p>
         </Container>
       </section>
-      <CTASection title="Have a project in *mind*?" />
+      <CTASection title="Have a project in mind?" />
     </>
   );
 }

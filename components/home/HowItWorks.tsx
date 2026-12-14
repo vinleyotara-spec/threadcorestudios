@@ -1,38 +1,30 @@
+import { ButtonLink } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import { siteConfig } from "@/lib/config";
 import { howItWorks } from "@/lib/content";
 
+/** Navy band: the five steps of an order, in columns. Used on the homepage and the Services page. */
 export function HowItWorks() {
   return (
-    <section className="border-t border-line py-20 sm:py-28">
+    <section aria-labelledby="how-heading" className="bg-ink py-9 text-white sm:py-10">
       <Container>
-        <div className="reveal">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From idea to *order* in five steps"
-            description="A simple process, with no account to create and no pressure to commit."
-          />
-        </div>
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+        <h2 id="how-heading" className="font-display text-2xl">
+          How to order
+        </h2>
+        <ol className="mt-6 grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
           {howItWorks.map((step, i) => (
-            <li key={step.title} className="reveal relative">
-              {/* Stitched connector between steps (desktop only) */}
-              {i < howItWorks.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-16 right-0 top-[1.55rem] hidden border-t-2 border-dashed border-accent/40 lg:block"
-                />
-              )}
-              <span className="relative inline-flex size-12 items-center justify-center rounded-full bg-ink font-display text-xl text-white">
-                {i + 1}
-              </span>
-              <h3 className="mt-5 font-display text-2xl leading-tight tracking-tight text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
+            <li key={step.title} className="flex flex-col">
+              <p className="border-b border-white/35 pb-1.5 text-right text-sm text-white/85">Step {i + 1}</p>
+              <h3 className="border-b border-white/35 py-4 font-display text-lg leading-snug lg:min-h-[5.5rem] xl:min-h-0">{step.title}</h3>
+              <p className="mt-4 leading-relaxed text-white/85">{step.text}</p>
             </li>
           ))}
         </ol>
+        <div className="mt-8 flex sm:justify-end">
+          <ButtonLink href={siteConfig.quoteCta.href} variant="light" className="w-full sm:w-64">
+            {siteConfig.quoteCta.label}
+          </ButtonLink>
+        </div>
       </Container>
     </section>
   );

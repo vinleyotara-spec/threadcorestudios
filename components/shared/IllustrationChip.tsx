@@ -9,7 +9,7 @@ export function IllustrationChip({ label, className }: { label?: string; classNa
   return (
     <span
       className={cn(
-        "absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[0.72rem] tracking-wide text-white backdrop-blur-sm",
+        "absolute bottom-3 left-3 flex items-center gap-1.5 rounded-brand bg-black/65 px-3 py-1 text-[0.72rem] tracking-wide text-white backdrop-blur-sm",
         className,
       )}
     >

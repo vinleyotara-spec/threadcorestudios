@@ -62,7 +62,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "apparel-manufacturing",
     description:
       "Made-to-order uniforms and apparel for corporate, healthcare, security, safari and tour, sports, industrial and religious needs.",
-    image: img("category-manufacturing"),
+    image: work("corporate-shirt-two-crests"),
     // Shown in its own homepage section (components/home/ApparelManufacturing.tsx),
     // so it is not repeated in the six-card overview grid.
     status: "active",

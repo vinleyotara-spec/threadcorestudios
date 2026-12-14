@@ -103,9 +103,9 @@ export function ContactForm({ interests }: { interests?: string[] } = {}) {
 
   if (status.kind === "success") {
     return (
-      <div role="status" className="rounded-[24px] border border-line bg-surface p-7 sm:p-10">
+      <div role="status" className="rounded-brand border border-line bg-surface p-7 sm:p-10">
         <CircleCheck aria-hidden="true" className="size-10 text-emerald-700" />
-        <h3 className="mt-5 font-display text-3xl tracking-tight text-ink">Message sent</h3>
+        <h3 className="mt-5 font-display text-2xl text-ink">Message sent</h3>
         <p className="mt-3 leading-relaxed text-muted">
           Thanks for getting in touch. We will reply as soon as we can. Your reference is{" "}
           <span className="font-mono font-semibold text-ink">{status.reference}</span>.

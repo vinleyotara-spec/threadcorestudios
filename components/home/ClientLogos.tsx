@@ -7,7 +7,7 @@ import { clients, type Client } from "@/lib/clients";
 export function ClientItem({ c }: { c: Client }) {
   // Every customer sits on its own white card, so logos keep their true colours on a clean
   // surface (brands usually require this) while the band behind can be any colour.
-  const card = "flex h-20 items-center justify-center rounded-2xl bg-white px-6 shadow-sm shadow-black/20 sm:h-24";
+  const card = "flex h-20 items-center justify-center rounded-brand bg-white px-6 border border-line sm:h-24";
   const inner = c.logo ? (
     // A fixed box so wide and tall logos sit evenly. `mix-blend-multiply` hides white JPG backgrounds.
     <span className={`${card} w-44 sm:w-52`}>
@@ -16,12 +16,12 @@ export function ClientItem({ c }: { c: Client }) {
       </span>
     </span>
   ) : (
-    <span className={`${card} font-display whitespace-nowrap text-xl font-semibold tracking-tight text-ink sm:text-2xl`}>
+    <span className={`${card} font-display whitespace-nowrap text-xl text-ink`}>
       {c.name}
     </span>
   );
   return c.href ? (
-    <a href={c.href} target="_blank" rel="noopener noreferrer" className="block rounded-2xl">
+    <a href={c.href} target="_blank" rel="noopener noreferrer" className="block rounded-brand">
       {inner}
     </a>
   ) : (
@@ -51,9 +51,9 @@ export function ClientLogos() {
     ));
 
   return (
-    <section aria-labelledby="clients-heading" className="bg-ink py-12 sm:py-14">
+    <section aria-labelledby="clients-heading" className="border-t border-line bg-sunken py-10 sm:py-12">
       <Container>
-        <h2 id="clients-heading" className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+        <h2 id="clients-heading" className="font-display text-2xl text-ink sm:text-[1.75rem]">
           Our customers
         </h2>
       </Container>
@@ -71,9 +71,9 @@ export function ClientLogos() {
           {set(true, "h")}
         </ul>
       </ClientMarquee>
-      <p className="mt-8 text-center">
-        <Link href="/customers" className="text-sm font-medium text-white underline underline-offset-4 hover:text-orange">
-          Learn more about our customers
+      <p className="mt-7 text-center">
+        <Link href="/customers" className="font-medium text-link hover:underline">
+          More about our customers
         </Link>
       </p>
     </section>
