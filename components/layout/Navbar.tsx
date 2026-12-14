@@ -61,7 +61,7 @@ export function Navbar() {
   const linkClass = (active: boolean) =>
     cn(
       "inline-flex h-[4.25rem] items-center gap-1 whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[0.94rem] transition-colors focus-visible:-outline-offset-4",
-      active ? "border-orange font-medium text-ink" : "border-transparent text-body hover:text-link",
+      active ? "border-gold font-medium text-ink" : "border-transparent text-body hover:text-link",
     );
 
   return (

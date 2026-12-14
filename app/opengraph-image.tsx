@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0a2459",
+          background: "#141414",
         }}
       >
         <img src={logo} width={width} height={Math.round(width / LOGO_RATIO)} alt="" />

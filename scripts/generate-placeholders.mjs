@@ -13,12 +13,12 @@ import { fileURLToPath } from "node:url";
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "images", "placeholders");
 mkdirSync(OUT, { recursive: true });
 
-// Navy + orange from the logo (matches the brand tokens in app/globals.css)
+// Black + gold from the logo (matches the brand tokens in app/globals.css)
 const palettes = {
-  sand: { bg: "#E8EBF1", bg2: "#DCE1EA", main: "#FBFCFD", shade: "#D9DFE9", detail: "#0A2459", accent: "#FC7E18" },
-  stone: { bg: "#D8DDE8", bg2: "#CAD1DF", main: "#F3F5F9", shade: "#D3D9E5", detail: "#0A2459", accent: "#FC7E18" },
-  ink: { bg: "#08193F", bg2: "#0E2656", main: "#3B5594", shade: "#2B4279", detail: "#F4F6FB", accent: "#FC7E18" },
-  clay: { bg: "#FC7E18", bg2: "#EC6F0B", main: "#FFFFFF", shade: "#FCE7D3", detail: "#0A2459", accent: "#0A2459" },
+  sand: { bg: "#efebe2", bg2: "#e5e0d5", main: "#fdfcfa", shade: "#e2ddd1", detail: "#141414", accent: "#cc9c2e" },
+  stone: { bg: "#e1dbcf", bg2: "#d2cbbc", main: "#f7f5ef", shade: "#dcd6c9", detail: "#141414", accent: "#cc9c2e" },
+  ink: { bg: "#0c0c0c", bg2: "#1f1d1a", main: "#5a564d", shade: "#3d3a34", detail: "#faf8f3", accent: "#cc9c2e" },
+  clay: { bg: "#cc9c2e", bg2: "#b5851f", main: "#FFFFFF", shade: "#f5ead0", detail: "#141414", accent: "#141414" },
 };
 
 // ---- helpers ---------------------------------------------------------------

@@ -49,7 +49,7 @@ const MESSAGE_STATUSES = [
 ];
 
 const statusColour: Record<string, string> = {
-  new: "bg-orange/20 text-accent-strong",
+  new: "bg-gold/20 text-accent-strong",
   contacted: "bg-blue-100 text-blue-900",
   replied: "bg-blue-100 text-blue-900",
   quoted: "bg-purple-100 text-purple-900",

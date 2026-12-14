@@ -8,7 +8,7 @@ import { WorkShowcase } from "@/components/home/WorkShowcase";
 
 /**
  * Homepage sections, in order:
- * 1 Banner, 2 Four service cards, 3 How to order (navy band), 4 Our work,
+ * 1 Banner, 2 Four service cards, 3 How to order (black band), 4 Our work,
  * 5 Our customers (logos + testimonials), 6 Contact form, then the sitemap footer.
  */
 export default function HomePage() {

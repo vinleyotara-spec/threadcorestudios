@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const INTERVAL = 7000;
 
 /**
- * Homepage banner: photo on the left, navy panel cut on the diagonal with the message.
+ * Homepage banner: photo on the left, black panel cut on the diagonal with the message.
  * Moves by itself every 7 seconds. It waits while the pointer or keyboard focus is on it,
  * has a Pause button, and never moves by itself for people who ask for reduced motion.
  */
@@ -58,7 +58,7 @@ export function HeroSlider() {
                   <div className="relative aspect-[16/10] md:aspect-auto">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-orange md:[clip-path:polygon(0_0,100%_0,80%_100%,0_100%)]"
+                      className="absolute inset-0 bg-gold md:[clip-path:polygon(0_0,100%_0,80%_100%,0_100%)]"
                     />
                     <div className="absolute inset-x-0 bottom-1 top-0 md:bottom-0 md:right-2 md:[clip-path:polygon(0_0,100%_0,80%_100%,0_100%)]">
                       <Image
