@@ -106,9 +106,7 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
 
-  /** The main button in the header and hero: jumps to the "Get started" form on the homepage. */
-  getStartedCta: { label: "Get Started", href: "/#get-started" },
-  /** The detailed quote form, used by service cards and call-to-action banners. */
+  /** The detailed quote form, used by the header button, service cards and call-to-action banners. */
   quoteCta: { label: "Request a Quote", href: "/quote" },
 } as const;
 

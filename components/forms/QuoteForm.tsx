@@ -212,9 +212,9 @@ function QuoteFormInner({
     const { summary, reference } = status;
     const firstName = summary.fullName.split(" ")[0];
     return (
-      <div role="status" className="rounded-[24px] border border-line bg-surface p-7 sm:p-12">
+      <div role="status" className="rounded-brand border border-line bg-surface p-7 sm:p-12">
         <CircleCheck aria-hidden="true" className="size-12 text-emerald-700" />
-        <h2 className="mt-6 font-display text-4xl tracking-tight text-ink">
+        <h2 className="mt-6 font-display text-2xl text-ink">
           Thank you, {firstName}. Your request is in.
         </h2>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
@@ -305,7 +305,7 @@ function QuoteFormInner({
 
       {/* About you */}
       <section aria-labelledby="about-you" className="space-y-5">
-        <h2 id="about-you" className="font-display text-2xl tracking-tight text-ink">
+        <h2 id="about-you" className="font-display text-xl text-ink">
           About you
         </h2>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -346,7 +346,7 @@ function QuoteFormInner({
                   required
                   className="peer sr-only"
                 />
-                <span className="flex h-12 min-w-36 cursor-pointer items-center justify-center rounded-full border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
+                <span className="flex h-12 min-w-36 cursor-pointer items-center justify-center rounded-brand border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
                   {t.label}
                 </span>
               </label>
@@ -362,7 +362,7 @@ function QuoteFormInner({
 
       {/* Your project */}
       <section aria-labelledby="your-project" className="space-y-5">
-        <h2 id="your-project" className="font-display text-2xl tracking-tight text-ink">
+        <h2 id="your-project" className="font-display text-xl text-ink">
           Your project
         </h2>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -434,7 +434,7 @@ function QuoteFormInner({
 
       {/* Artwork */}
       <section aria-labelledby="artwork-heading" className="space-y-4">
-        <h2 id="artwork-heading" className="font-display text-2xl tracking-tight text-ink">
+        <h2 id="artwork-heading" className="font-display text-xl text-ink">
           Artwork or reference <span className="text-base font-normal text-muted">(optional)</span>
         </h2>
         <div>
@@ -448,7 +448,7 @@ function QuoteFormInner({
             aria-invalid={errors.artwork ? true : undefined}
             aria-describedby={errors.artwork ? "artwork-error" : "artwork-hint"}
             className={cn(
-              "block w-full cursor-pointer rounded-xl border border-dashed border-ink/30 bg-surface p-4 text-sm text-body file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:border-ink aria-[invalid=true]:border-red-700",
+              "block w-full cursor-pointer rounded-brand border border-dashed border-ink/30 bg-surface p-4 text-sm text-body file:mr-4 file:cursor-pointer file:rounded-brand file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:border-ink aria-[invalid=true]:border-red-700",
             )}
           />
           <p id="artwork-hint" className="mt-2 text-sm text-muted">
@@ -460,7 +460,7 @@ function QuoteFormInner({
             </p>
           )}
           {file && (
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-sunken py-1.5 pl-3 pr-1.5 text-sm text-ink">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-brand bg-sunken py-1.5 pl-3 pr-1.5 text-sm text-ink">
               <Paperclip aria-hidden="true" className="size-4" />
               <span className="max-w-56 truncate">{file.name}</span>
               <span className="text-muted">({formatBytes(file.size)})</span>
@@ -468,7 +468,7 @@ function QuoteFormInner({
                 type="button"
                 onClick={removeFile}
                 aria-label="Remove file"
-                className="inline-flex size-7 items-center justify-center rounded-full hover:bg-line"
+                className="inline-flex size-7 items-center justify-center rounded-brand hover:bg-line"
               >
                 <X aria-hidden="true" className="size-4" />
               </button>

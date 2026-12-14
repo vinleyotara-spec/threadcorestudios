@@ -10,7 +10,7 @@
  * text on a light page:
  *   --brand-orange  the logo orange. Buttons, icons, decoration, and on dark backgrounds.
  *   --brand-accent  a deeper orange that passes WCAG AA (4.5:1) for small text on --canvas.
- * Buttons use the bright orange with navy text (also AA). Re-check contrast if you change these.
+ * Buttons are navy with white text; orange is kept for small accents. Re-check contrast if you change these.
  */
 :root {
   --brand-orange: #fc7e18;
@@ -19,15 +19,17 @@
   --brand-accent-strong: #8f3f05;
   --brand-accent-soft: #fdecdb;
 
-  --canvas: #f6f7f9; /* page background */
+  --canvas: #ffffff; /* page background */
   --surface: #ffffff; /* cards, form fields */
-  --sunken: #ebeef3; /* alternate sections */
+  --sunken: #eff1f4; /* alternate sections */
   --ink: #0a2459; /* logo navy: headings, dark sections */
   --body: #2c3a5c; /* body text */
-  --muted: #5b6679; /* secondary text */
+  --ink-hover: #16377c;
+  --link: #1d4fa3; /* text links */
+  --muted: #566074; /* secondary text */
   --line: #dde1e9; /* borders, dividers */
 
-  --radius: 14px;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -40,12 +42,14 @@
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
   --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-link: var(--link);
   --color-body: var(--body);
   --color-muted: var(--muted);
   --color-line: var(--line);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-merriweather), ui-serif, Georgia, serif;
   --font-logo: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --radius-brand: var(--radius);
@@ -72,7 +76,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--brand-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 /* ---- Motion (subtle, and off for people who ask for less) ---------------- */

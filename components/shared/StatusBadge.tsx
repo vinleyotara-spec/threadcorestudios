@@ -17,7 +17,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-brand px-2.5 py-1 text-xs font-medium",
         status === "active" && "bg-white/90 text-ink",
         status === "coming_soon" && "bg-accent-soft text-accent-strong",
         status === "inactive" && "bg-line text-muted",

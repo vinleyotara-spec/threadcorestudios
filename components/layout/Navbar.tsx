@@ -60,13 +60,13 @@ export function Navbar() {
 
   const linkClass = (active: boolean) =>
     cn(
-      "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-      active ? "bg-ink text-white" : "text-body hover:text-accent",
+      "inline-flex h-[4.25rem] items-center gap-1 whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[0.94rem] transition-colors focus-visible:-outline-offset-4",
+      active ? "border-orange font-medium text-ink" : "border-transparent text-body hover:text-link",
     );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface">
+      <div className="mx-auto flex h-[4.25rem] max-w-[74rem] items-center justify-between gap-3 px-5 sm:px-8">
         <Logo />
 
         <nav ref={navRef} aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
@@ -94,7 +94,7 @@ export function Navbar() {
                   {open && (
                     <div
                       id={menuId}
-                      className="absolute left-0 top-full z-50 mt-2 w-60 rounded-2xl border border-line bg-surface p-2 shadow-xl shadow-black/10"
+                      className="absolute left-0 top-full z-50 w-60 border border-t-0 border-line bg-surface py-2 shadow-lg shadow-black/10"
                     >
                       <ul>
                         {item.children.map((child) => (
@@ -102,7 +102,7 @@ export function Navbar() {
                             <Link
                               href={child.href}
                               aria-current={pathname === child.href ? "page" : undefined}
-                              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-sunken hover:text-accent"
+                              className="block px-4 py-2.5 text-sm text-body transition-colors hover:bg-sunken hover:text-link"
                             >
                               {child.label}
                             </Link>
@@ -111,9 +111,9 @@ export function Navbar() {
                         <li className="mt-1 border-t border-line pt-1">
                           <Link
                             href={item.href}
-                            className="block rounded-xl px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-sunken"
+                            className="block px-4 py-2.5 text-sm font-semibold text-link transition-colors hover:bg-sunken"
                           >
-                            {item.allLabel} &rarr;
+                            {item.allLabel}
                           </Link>
                         </li>
                       </ul>
@@ -134,12 +134,12 @@ export function Navbar() {
           <SiteSearch />
           {/* Wrapped (not `hidden` on the link itself) because the button's own display class would override it. */}
           <div className="hidden sm:block">
-            <ButtonLink href={siteConfig.getStartedCta.href}>{siteConfig.getStartedCta.label}</ButtonLink>
+            <ButtonLink href={siteConfig.quoteCta.href}>{siteConfig.quoteCta.label}</ButtonLink>
           </div>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-brand border border-line bg-surface text-ink xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -152,7 +152,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       <div id="mobile-menu" hidden={!mobileOpen} className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-canvas xl:hidden">
-        <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col px-5 py-4 sm:px-8">
+        <nav aria-label="Mobile" className="mx-auto flex max-w-[74rem] flex-col px-5 py-3.5 sm:px-8">
           {siteConfig.nav.map((item) => {
             const active = isActive(pathname, item);
             if (item.children) {
@@ -165,8 +165,8 @@ export function Navbar() {
                     aria-controls={`mobile-sub-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                     onClick={() => setMobileSub(open ? null : { label: item.label, path: pathname })}
                     className={cn(
-                      "flex w-full items-center justify-between py-4 font-display text-2xl tracking-tight",
-                      active ? "text-accent" : "text-ink",
+                      "flex w-full items-center justify-between py-3.5 text-lg",
+                      active ? "font-semibold text-ink" : "text-ink",
                     )}
                   >
                     {item.label}
@@ -175,14 +175,14 @@ export function Navbar() {
                   <ul id={`mobile-sub-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`} hidden={!open} className="pb-3 pl-3">
                     {item.children.map((child) => (
                       <li key={child.href}>
-                        <Link href={child.href} className="block py-2.5 text-lg text-body">
+                        <Link href={child.href} className="block py-2.5 text-body">
                           {child.label}
                         </Link>
                       </li>
                     ))}
                     <li>
-                      <Link href={item.href} className="block py-2.5 text-lg font-semibold text-accent">
-                        {item.allLabel} &rarr;
+                      <Link href={item.href} className="block py-2.5 font-semibold text-link">
+                        {item.allLabel}
                       </Link>
                     </li>
                   </ul>
@@ -194,15 +194,15 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={cn("border-b border-line py-4 font-display text-2xl tracking-tight", active ? "text-accent" : "text-ink")}
+                className={cn("border-b border-line py-3.5 text-lg", active ? "font-semibold text-ink" : "text-ink")}
               >
                 {item.label}
               </Link>
             );
           })}
           <div className="mt-6 flex flex-col gap-3 pb-2">
-            <ButtonLink href={siteConfig.getStartedCta.href} size="lg">
-              {siteConfig.getStartedCta.label}
+            <ButtonLink href={siteConfig.quoteCta.href} size="lg">
+              {siteConfig.quoteCta.label}
             </ButtonLink>
             <WhatsAppLink message={whatsappMessages.general()} size="lg" />
           </div>

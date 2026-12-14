@@ -72,7 +72,7 @@ export function ServiceAccordion({ sections }: { sections: AccordionSection[] })
               >
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-3">
-                    <span className="font-display text-3xl tracking-tight text-ink sm:text-4xl">
+                    <span className="font-display text-2xl text-ink">
                       {section.title}
                     </span>
                     {section.status === "coming_soon" && <StatusBadge status="coming_soon" />}
@@ -85,7 +85,7 @@ export function ServiceAccordion({ sections }: { sections: AccordionSection[] })
                   <span className="hidden text-sm text-muted sm:inline">
                     {section.cards.length} {section.cards.length === 1 ? "service" : "services"}
                   </span>
-                  <span className="inline-flex size-11 items-center justify-center rounded-full border border-ink/25 text-ink">
+                  <span className="inline-flex size-11 items-center justify-center rounded-brand border border-ink/25 text-ink">
                     {open ? (
                       <Minus aria-hidden="true" className="size-5" />
                     ) : (

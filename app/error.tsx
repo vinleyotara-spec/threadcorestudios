@@ -19,7 +19,7 @@ export default function Error({
   return (
     <Container className="py-28 text-center sm:py-40">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Something went wrong</p>
-      <h1 className="mx-auto mt-5 max-w-2xl font-display text-5xl leading-[1.05] tracking-tight text-ink sm:text-6xl">
+      <h1 className="mx-auto mt-5 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
         We hit a snag
       </h1>
       <p className="mx-auto mt-6 max-w-md text-lg text-muted">

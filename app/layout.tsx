@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Poppins } from "next/font/google";
+import { Geist, Merriweather, Poppins } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { HideOnAdmin } from "@/components/layout/HideOnAdmin";
 import { Navbar } from "@/components/layout/Navbar";
+import { TopBar } from "@/components/layout/TopBar";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { siteConfig } from "@/lib/config";
@@ -23,10 +24,10 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const merriweather = Merriweather({
+  variable: "--font-merriweather",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -55,23 +56,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f7f9",
+  themeColor: "#0a2459",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${fraunces.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${geist.variable} ${merriweather.variable} ${poppins.variable}`}>
       <body className="flex min-h-screen flex-col">
         <JsonLd data={siteSchema()} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-brand focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to content
         </a>
         <HideOnAdmin>
+          <TopBar />
           <Navbar />
         </HideOnAdmin>
         <main id="main" className="flex-1">

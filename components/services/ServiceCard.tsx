@@ -34,7 +34,7 @@ export function ServiceCard({
 }) {
   const comingSoon = card.status === "coming_soon";
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-brand border border-line bg-surface transition-shadow duration-300 hover:shadow-xl hover:shadow-black/5">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-brand border border-line bg-surface transition-shadow duration-300 hover:shadow-md hover:shadow-black/10">
       <div className="relative aspect-[4/3] overflow-hidden bg-sunken">
         <Image
           src={card.image}
@@ -50,7 +50,7 @@ export function ServiceCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-2xl leading-tight tracking-tight text-ink">
+        <h3 className="font-display text-xl leading-tight text-ink">
           {/* Stretched link: the whole card is clickable, the buttons below stay above it. */}
           <Link href={card.href} className="after:absolute after:inset-0 after:content-['']">
             {card.name}
@@ -68,7 +68,7 @@ export function ServiceCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask about ${card.name} on WhatsApp`}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-brand border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
           >
             <MessageCircle aria-hidden="true" className="size-5" />
           </a>

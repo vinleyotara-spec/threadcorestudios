@@ -11,19 +11,18 @@ const interests = ["Printing", "Branding", "Embroidery", "Uniforms", "Something 
 export function GetStarted() {
   const { contact } = siteConfig;
   return (
-    <section id="get-started" aria-labelledby="get-started-heading" className="bg-sunken py-20 sm:py-28">
+    <section id="get-started" aria-labelledby="get-started-heading" className="border-t border-line bg-surface py-12 sm:py-16">
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="reveal">
           <SectionHeading
-            eyebrow="Get in touch"
-            title="Get started *today!*"
-            description="Fill out the form, call us, or message us on WhatsApp. Tell us what you would like made and we will come back to you."
+            title="Contact us"
+            description="Fill in the form, call, or message us on WhatsApp. Tell us what you would like made and we will come back to you."
             headingId="get-started-heading"
           />
           <ul className="mt-8 space-y-4">
             <li>
               <a href={phoneHref} className="flex items-center gap-4 text-lg font-medium text-ink hover:text-accent">
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-accent ring-1 ring-line">
+                <span className="inline-flex size-11 items-center justify-center rounded-brand bg-surface text-accent ring-1 ring-line">
                   <Phone aria-hidden="true" className="size-5" />
                 </span>
                 {contact.phone}
@@ -36,7 +35,7 @@ export function GetStarted() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 text-lg font-medium text-ink hover:text-accent"
               >
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-accent ring-1 ring-line">
+                <span className="inline-flex size-11 items-center justify-center rounded-brand bg-surface text-accent ring-1 ring-line">
                   <MessageCircle aria-hidden="true" className="size-5" />
                 </span>
                 Message us on WhatsApp
@@ -44,7 +43,7 @@ export function GetStarted() {
             </li>
             {contact.hours && (
               <li className="flex items-center gap-4 text-lg text-body">
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface text-accent ring-1 ring-line">
+                <span className="inline-flex size-11 items-center justify-center rounded-brand bg-surface text-accent ring-1 ring-line">
                   <Clock aria-hidden="true" className="size-5" />
                 </span>
                 {contact.hours}
@@ -52,7 +51,7 @@ export function GetStarted() {
             )}
           </ul>
         </div>
-        <div className="reveal rounded-[24px] border border-line bg-surface p-6 sm:p-9">
+        <div className="reveal rounded-brand border border-line bg-surface p-6 sm:p-9">
           <ContactForm interests={interests} />
         </div>
       </Container>

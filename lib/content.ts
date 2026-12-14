@@ -8,65 +8,43 @@
 
 import { siteConfig } from "@/lib/config";
 
-export const hero = {
-  eyebrow: "Embroidery · Printing · Branding · Uniforms",
-  headline: ["We", "Stitch", "Your Ideas to Life."],
-  /** The word in `headline` to highlight in the accent colour. */
-  highlight: "Stitch",
-  text: "Custom embroidery in Nairobi for caps, hoodies, uniforms and towels, with printing and branding from the same studio.",
-};
-
-/** "The Value of Our Solutions" feature list on the homepage. Edit to match how the studio really works. */
-export const valuePoints = [
+/** Homepage banner slides. The first title is the page's main heading (h1). Photos are real jobs by the studio. */
+export const slides = [
   {
-    title: "One studio for everything",
-    text: "Embroidery, printing, branding (from branded apparel to roll-up banners and billboards) and uniforms under one roof, so you deal with one team and get one consistent look.",
-  },
-  {
-    title: "Made to your specification",
-    text: "Colours, sizes, fabrics and branding are set around your brief, not limited to a catalogue.",
-  },
-  {
-    title: "Quotation-based pricing",
-    text: "Every job is quoted on its quantity, design and finish. You do not need an account to ask.",
-  },
-  {
-    title: "Easy to request",
-    text: "Send the quote form or message us on WhatsApp, with a sketch, a logo or just an idea.",
-  },
-  {
-    title: "Team and uniform ordering",
-    text: "A size sheet lets you list each person's garment and size, so team orders are quick to quote.",
-  },
-  {
-    title: "Clear communication",
-    text: "Updates at each stage, from your first message to the day you receive your order.",
-  },
-  {
-    title: "For individuals and businesses",
-    text: "One-off pieces for personal projects, and consistent branding for teams and companies.",
-  },
-] as const;
-
-/** "Our Solutions": three ways to order. */
-export const solutions = [
-  {
-    title: "Quick Quote",
-    text: "Embroidery, printing and branding for individuals and businesses. Tell us what you need and we will send a quotation.",
+    title: "Embroidery and printing in Nairobi",
+    text: "Caps, hoodies, uniforms and towels, stitched and printed by one studio on Latema Road.",
+    cta: "Request a quote",
     href: "/quote",
-    image: "/images/work/corporate-notebooks-pens.jpg",
+    image: "/images/work/elephant-hoodie-green.jpg",
+    alt: "Elephant and \"Hakuna Matata\" lettering embroidered on a green hoodie",
+    position: "center 70%",
   },
   {
-    title: "Team & Uniform Orders",
-    text: "Made-to-order uniforms for corporate, healthcare, security, safari and tour, sports, industrial and religious teams, with a size sheet to keep big orders simple.",
+    title: "Uniforms made to order",
+    text: "For corporate, healthcare, security, safari, sports, industrial and religious teams, with a size sheet to keep big orders simple.",
+    cta: "See uniforms",
     href: "/services#apparel-manufacturing",
-    image: "/images/placeholders/category-manufacturing.svg",
+    image: "/images/work/corporate-shirt-royal-blue.jpg",
+    alt: "White corporate shirt with royal blue collar, placket and cuffs, and a chest logo",
+    position: "center 22%",
   },
   {
-    title: "Custom Projects",
-    text: "Promotional products, corporate gifts, packaging, labels and signage, made around your idea.",
-    href: "/services#custom-products",
-    image: "/images/work/corporate-gift-box.jpg",
+    title: "Corporate gifts that carry your name",
+    text: "Notebooks, pens, bottles and gift sets, branded for clients, staff and special occasions.",
+    cta: "See corporate gifts",
+    href: "/services#corporate-gifts",
+    image: "/images/work/corporate-notebooks-pens.jpg",
+    alt: "A stack of blue and cork branded notebooks with matching pens",
+    position: "center",
+  },
+  {
+    title: "Your brand, on everything you hand out",
+    text: "Branded merchandise, apparel, roll-up banners and billboards with one consistent look.",
+    cta: "See branding",
+    href: "/services#apparel-branding",
+    image: "/images/work/hero-branding.jpg",
+    alt: "White tumblers printed with a Liquor Square logo",
+    position: "center 60%",
   },
 ] as const;
 
